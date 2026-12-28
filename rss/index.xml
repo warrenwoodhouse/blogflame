@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Blogflame</title>
+    <link>https://warrenwoodhouse.github.io/blogflame/</link>
+    <description>A blogging platform built exclusively for GitHub Pages.</description>
+    <item>
+      <title>Welcome to Blogflame</title>
+      <link>https://warrenwoodhouse.github.io/blogflame/posts/welcome-to-blogflame.html</link>
+      <guid>https://warrenwoodhouse.github.io/blogflame/posts/welcome-to-blogflame.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+      <description>A mock blogging platform grew up. Blogflame is a real one now, built exclusively for GitHub Pages.</description>
+    </item>
+    <item>
+      <title>Themes without tears</title>
+      <link>https://warrenwoodhouse.github.io/blogflame/posts/themes-without-tears.html</link>
+      <guid>https://warrenwoodhouse.github.io/blogflame/posts/themes-without-tears.html</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Six built-in themes, one switcher, custom colours of your own.</description>
+    </item>
+    <item>
+      <title>Plugins, the friendly kind</title>
+      <link>https://warrenwoodhouse.github.io/blogflame/posts/plugins-the-friendly-kind.html</link>
+      <guid>https://warrenwoodhouse.github.io/blogflame/posts/plugins-the-friendly-kind.html</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Search, tags, reading time, share buttons, snowfall, an audio player.</description>
+    </item>
+  </channel>
+</rss>
