@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlogFlame Desktop Client</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#17100c;color:#f5eadf}header{padding:16px 22px;background:#24160e;display:flex;gap:16px;align-items:center;flex-wrap:wrap}h1{margin:0;font-size:1.4rem;color:#ff9a3d}button{background:#ff8c42;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer}nav button{background:#3a2415;color:#f5eadf}nav button.on{background:#ff8c42;color:#1c1008}main{padding:22px;max-width:980px;margin:auto}section{display:none}section.on{display:block}label{display:block;margin:12px 0 4px;font-weight:700}input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #6b4a2f;background:#fff8f0;color:#24160e;box-sizing:border-box}textarea{min-height:150px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#24160e;border:1px solid #4a2f1b;border-radius:12px;padding:16px;margin:14px 0}.small{color:#d8c3ae}.danger{background:#c0392b;color:#fff}.ghost{background:#3a2415;color:#f5eadf}@media(max-width:700px){.row{grid-template-columns:1fr}}</style></head><body>
+<header><h1>BlogFlame Desktop Client</h1><nav id="nav"></nav></header><main>
+<p class="small">Admin only. Work saves on this computer. Publish with a GitHub token. Export a ZIP plus config for manual upload. Never share your token. Token stays in session storage only.</p>
+<section data-tab="Posts"><h2>Create or edit post</h2><label>Existing posts</label><select id="postList"></select>
+<div class="row"><div><label>Title</label><input id="pTitle"></div><div><label>Slug</label><input id="pSlug"></div></div>
+<div class="row"><div><label>Date</label><input id="pDate" type="date"></div><div><label>Time UTC</label><input id="pTime" type="time"></div></div>
+<div class="row"><div><label>Author username</label><input id="pAuthor" value="warrenwoodhouse"></div><div><label>Tags, comma separated</label><input id="pTags"></div></div>
+<label>Excerpt</label><input id="pExcerpt"><label>Body, Markdown</label><textarea id="pBody"></textarea>
+<p><button id="postSave">Save post</button> <button class="danger" id="postDelete">Delete post</button> <button class="ghost" id="postNew">New post</button></p></section>
+<section data-tab="Pages"><h2>Create or edit page</h2><label>Existing pages</label><select id="pageList"></select>
+<div class="row"><div><label>Page title</label><input id="gTitle"></div><div><label>Path, for example about.html or notes/</label><input id="gPath"></div></div>
+<label>Body, Markdown</label><textarea id="gBody"></textarea>
+<p><button id="pageSave">Save page</button> <button class="danger" id="pageDelete">Delete page</button> <button class="ghost" id="pageNew">New page</button></p></section>
+<section data-tab="Members"><h2>Add or remove members</h2><label>Existing members</label><select id="memberList"></select>
+<div class="row"><div><label>Username</label><input id="mUser"></div><div><label>Display name</label><input id="mName"></div></div>
+<label>Bio</label><textarea id="mBio"></textarea>
+<div class="row"><div><label>Avatar URL</label><input id="mAvatar"></div><div><label>Website URL</label><input id="mSite"></div></div>
+<p><button id="memberSave">Save member</button> <button class="danger" id="memberDelete">Remove member</button> <button class="ghost" id="memberNew">New member</button></p></section>
+<section data-tab="Plugins"><h2>Plugins, admin controlled</h2><div id="pluginList"></div><p class="small">Visitors cannot change these.</p></section>
+<section data-tab="Widgets"><h2>Widgets, admin controlled</h2><div id="widgetList"></div><p class="small">Sidebar. Footer. Off. Visitors cannot change these.</p></section>
+<section data-tab="Theme"><h2>Theme selection</h2><label>Live theme</label><select id="themeSel"></select>
+<label>Theme name shown in footer</label><input id="themeName"><label>Theme author shown in footer</label><input id="themeAuthor">
+<label>Theme source note</label><input id="themeSource"><label>Theme slug for footer download link, themes/&lt;slug&gt;/</label><input id="themeSlug"><label>Theme download path override, optional. Blank uses themes/&lt;slug&gt;/ under the blog root</label><input id="themeDownload"><label>Uploaded theme CSS variables, JSON</label><textarea id="themeCss"></textarea>
+<p><button id="themeSave">Save theme settings</button></p><p class="small">Footer reads Uses Theme Name Theme, theme name linking to themes/&lt;slug&gt;/ under the blog root, so the repository name carries itself. A repository called blog gives blog/themes/&lt;slug&gt;/. Visitor preview lives on the Themes page only.</p></section>
+<section data-tab="Settings"><h2>Blog settings</h2><div class="row"><div><label>Blog title</label><input id="sTitle"></div><div><label>Author</label><input id="sAuthor"></div></div>
+<label>Tagline</label><input id="sTagline"><label>Site URL</label><input id="sUrl"><p><button id="settingsSave">Save settings</button></p></section>
+<section data-tab="Publish"><h2>Publish or export</h2>
+<div class="card"><h3>Export</h3><p><button id="dlConfig">Download config.js</button> <button id="dlData">Download blogflame-data.json</button> <button id="dlZip">Download ZIP</button></p></div>
+<div class="card"><h3>Publish through GitHub</h3><div class="row"><div><label>Repository owner</label><input id="ghOwner" value="warrenwoodhouse"></div><div><label>Repository</label><input id="ghRepo" value="blogflame"></div></div>
+<div class="row"><div><label>Branch</label><input id="ghBranch" value="main"></div><div><label>Fine-grained token, session only</label><input id="ghToken" type="password" autocomplete="off"></div></div>
+<p><button id="ghPublish">Publish to GitHub</button></p><p id="ghStatus" class="small"></p></div>
+<div class="card"><h3>Import</h3><label>Import blogflame-data.json</label><input id="importFile" type="file" accept=".json"></div></section>
+</main><script>
+"use strict";
+var PLUGINS=[["search","Search"],["tags","Tags"],["reading-time","Reading time"],["share-buttons","Share buttons"],["snowfall","Snowfall"],["audio-player","Audio player"]];
+var WIDGETS=[["about","About"],["search","Search"],["recent-posts","Recent posts"],["archive","Archive"],["tags","Tags"],["rss-subscribe","RSS subscribe"],["guestbook","Guestbook"],["clock","Clock"],["ad-space","Ad space"],["store","Store"]];
+var THEMES=["ember","cirralis","parchment","ocean","forest","mono"];
+var state=JSON.parse(localStorage.getItem("blogflame-desktop")||"null")||{posts:[],pages:[{title:"Home",path:"index.html",body:""},{title:"About",path:"about.html",body:""}],members:[{username:"warrenwoodhouse",name:"Warren Woodhouse",bio:"",avatar:"",site:""}],plugins:{search:true,tags:true,"reading-time":true,"share-buttons":true,snowfall:false,"audio-player":false},widgets:{about:"sidebar",search:"sidebar","recent-posts":"sidebar",archive:"sidebar",tags:"sidebar","rss-subscribe":"sidebar",guestbook:"footer",clock:"footer","ad-space":"off",store:"off"},theme:{name:"ember",label:"Ember",slug:"ember",download:"",author:"BlogFlame",source:"Built-in BlogFlame theme selected by the blog admin.",css:{}},settings:{title:"BlogFlame",author:"Warren Woodhouse",tagline:"",url:"https://warrenwoodhouse.github.io/blogflame/"}};
+function save(){localStorage.setItem("blogflame-desktop",JSON.stringify(state));}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function md(s){return esc(s).split(/\n{2,}/).map(function(p){return "<p>"+p.replace(/\n/g,"<br>")+"</p>";}).join("");}
+var tabs=[].slice.call(document.querySelectorAll("section[data-tab]"));
+tabs.forEach(function(sec,i){var b=document.createElement("button");b.textContent=sec.dataset.tab;b.onclick=function(){tabs.forEach(function(x){x.classList.remove("on");});sec.classList.add("on");[].forEach.call($("nav").children,function(x){x.classList.remove("on");});b.classList.add("on");};$("nav").appendChild(b);if(!i)b.click();});
+function fillList(id,items,label){$(id).innerHTML=items.map(function(x,i){return '<option value="'+i+'">'+esc(label(x))+"</option>";}).join("");}
+function refresh(){fillList("postList",state.posts,function(p){return p.title;});fillList("pageList",state.pages,function(p){return p.title;});fillList("memberList",state.members,function(m){return m.name+" ("+m.username+")";});
+$("pluginList").innerHTML=PLUGINS.map(function(p){return '<div class="card"><label><input type="checkbox" data-plugin="'+p[0]+'" '+(state.plugins[p[0]]?"checked":"")+"> "+p[1]+" active</label></div>";}).join("");
+[].forEach.call(document.querySelectorAll("[data-plugin]"),function(c){c.onchange=function(){state.plugins[c.dataset.plugin]=c.checked;save();};});
+$("widgetList").innerHTML=WIDGETS.map(function(w){return '<div class="card"><label>'+w[1]+'</label><select data-widget="'+w[0]+'">'+["sidebar","footer","off"].map(function(a){return '<option '+(state.widgets[w[0]]===a?"selected":"")+">"+a+"</option>";}).join("")+"</select></div>";}).join("");
+[].forEach.call(document.querySelectorAll("[data-widget]"),function(c){c.onchange=function(){state.widgets[c.dataset.widget]=c.value;save();};});
+$("themeSel").innerHTML=THEMES.map(function(t){return '<option '+(state.theme.name===t?"selected":"")+">"+t+"</option>";}).join("");
+$("themeName").value=state.theme.label;$("themeSlug").value=state.theme.slug||state.theme.name||"";$("themeDownload").value=state.theme.download||"";$("themeAuthor").value=state.theme.author;$("themeSource").value=state.theme.source;$("themeCss").value=JSON.stringify(state.theme.css||{},null,2);
+$("sTitle").value=state.settings.title;$("sAuthor").value=state.settings.author;$("sTagline").value=state.settings.tagline;$("sUrl").value=state.settings.url;}
+$("postList").onchange=function(){var p=state.posts[+$("postList").value];if(!p)return;$("pTitle").value=p.title;$("pSlug").value=p.slug;$("pDate").value=p.date;$("pTime").value=p.time;$("pAuthor").value=p.author;$("pTags").value=(p.tags||[]).join(", ");$("pExcerpt").value=p.excerpt;$("pBody").value=p.body;};
+$("postSave").onclick=function(){var p={title:$("pTitle").value,slug:$("pSlug").value||slugify($("pTitle").value),date:$("pDate").value,time:$("pTime").value||"00:00",author:$("pAuthor").value,tags:$("pTags").value.split(",").map(function(x){return x.trim();}).filter(Boolean),excerpt:$("pExcerpt").value,body:$("pBody").value};var i=state.posts.findIndex(function(x){return x.slug===p.slug;});if(i>=0)state.posts[i]=p;else state.posts.push(p);save();refresh();alert("Post saved.");};
+$("postDelete").onclick=function(){state.posts.splice(+$("postList").value,1);save();refresh();};
+$("postNew").onclick=function(){["pTitle","pSlug","pTags","pExcerpt","pBody"].forEach(function(id){$(id).value="";});};
+$("pageList").onchange=function(){var p=state.pages[+$("pageList").value];if(!p)return;$("gTitle").value=p.title;$("gPath").value=p.path;$("gBody").value=p.body||"";};
+$("pageSave").onclick=function(){var p={title:$("gTitle").value,path:$("gPath").value,body:$("gBody").value};var i=state.pages.findIndex(function(x){return x.path===p.path;});if(i>=0)state.pages[i]=p;else state.pages.push(p);save();refresh();alert("Page saved.");};
+$("pageDelete").onclick=function(){state.pages.splice(+$("pageList").value,1);save();refresh();};
+$("pageNew").onclick=function(){["gTitle","gPath","gBody"].forEach(function(id){$(id).value="";});};
+$("memberList").onchange=function(){var m=state.members[+$("memberList").value];if(!m)return;$("mUser").value=m.username;$("mName").value=m.name;$("mBio").value=m.bio;$("mAvatar").value=m.avatar;$("mSite").value=m.site;};
+$("memberSave").onclick=function(){var m={username:slugify($("mUser").value),name:$("mName").value,bio:$("mBio").value,avatar:$("mAvatar").value,site:$("mSite").value};var i=state.members.findIndex(function(x){return x.username===m.username;});if(i>=0)state.members[i]=m;else state.members.push(m);save();refresh();alert("Member saved.");};
+$("memberDelete").onclick=function(){state.members.splice(+$("memberList").value,1);save();refresh();};
+$("memberNew").onclick=function(){["mUser","mName","mBio","mAvatar","mSite"].forEach(function(id){$(id).value="";});};
+$("themeSave").onclick=function(){try{state.theme={name:$("themeSel").value,label:$("themeName").value,slug:($("themeSlug").value.trim()||$("themeSel").value).toLowerCase().replace(/[^a-z0-9]+/g,"-"),download:$("themeDownload").value.trim(),author:$("themeAuthor").value,source:$("themeSource").value,css:JSON.parse($("themeCss").value||"{}")};save();alert("Theme saved.");}catch(e){alert("Theme CSS JSON needs checking.");}};
+$("settingsSave").onclick=function(){state.settings={title:$("sTitle").value,author:$("sAuthor").value,tagline:$("sTagline").value,url:$("sUrl").value};save();alert("Settings saved.");};
+function configJs(){var sidebar=WIDGETS.filter(function(w){return state.widgets[w[0]]==="sidebar";}).map(function(w){return w[0];});var footer=WIDGETS.filter(function(w){return state.widgets[w[0]]==="footer";}).map(function(w){return w[0];});
+return "/* BlogFlame settings. Written by the BlogFlame Desktop Client. Nothing secret belongs here. */\nwindow.BLOGFLAME_CONFIG = "+JSON.stringify({title:state.settings.title,tagline:state.settings.tagline,author:state.settings.author,defaultAuthor:state.members[0]?state.members[0].username:"warrenwoodhouse",siteUrl:state.settings.url,theme:state.theme.name,themeName:state.theme.label,themeSlug:state.theme.slug||state.theme.name,themeDownload:state.theme.download||"",themeAuthor:state.theme.author,themeSource:state.theme.source,customCss:state.theme.css,plugins:state.plugins,widgets:{sidebar:sidebar,footer:footer}},null,2)+";\n";}
+function pageHtml(title,body,byline){return "<!doctype html>\n<html lang=\"en-GB\"><head><meta charset=\"utf-8\"><title>"+esc(title)+" - BlogFlame</title></head><body><header class=\"site\"></header><main><h1>"+esc(title)+"</h1>"+(byline||"")+md(body)+"</main><footer></footer></body></html>\n";}
+function generatedFiles(){var files={"assets/config.js":configJs(),"blogflame-data.json":JSON.stringify(state,null,2)};
+state.posts.forEach(function(p){files["posts/"+p.slug+".html"]=pageHtml(p.title,p.body,'<p>Posted By <a href="../members/'+esc(p.author)+'/">'+esc(p.author)+"</a> · "+esc(p.date)+" at "+esc(p.time)+" UTC</p>");});
+state.pages.forEach(function(p){if(p.body){files[p.path.endsWith("/")?p.path+"index.html":p.path]=pageHtml(p.title,p.body,"");}});
+state.members.forEach(function(m){files["members/"+m.username+"/index.html"]=pageHtml(m.name,(m.bio||"")+(m.site?"\n\n"+m.site:""),m.avatar?'<p><img src="'+esc(m.avatar)+'" alt="'+esc(m.name)+'" width="160"></p>':"");});
+return files;}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();}
+$("dlConfig").onclick=function(){download("config.js",configJs(),"text/javascript");};
+$("dlData").onclick=function(){download("blogflame-data.json",JSON.stringify(state,null,2),"application/json");};
+var CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC[n]=c>>>0;}
+function crc32(bytes){var c=0xFFFFFFFF;bytes.forEach(function(b){c=CRC[(c^b)&255]^(c>>>8);});return (c^0xFFFFFFFF)>>>0;}
+function zipBlob(files){var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+Object.keys(files).forEach(function(name){var data=enc.encode(files[name]),nameB=enc.encode(name),crc=crc32(data);
+var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nameB.length,true);
+chunks.push(new Uint8Array(h.buffer),nameB,data);
+var cd=new DataView(new ArrayBuffer(46));cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,data.length,true);cd.setUint16(28,nameB.length,true);cd.setUint32(42,offset,true);
+central.push(new Uint8Array(cd.buffer),nameB);offset+=30+nameB.length+data.length;});
+var centralSize=central.reduce(function(a,x){return a+x.length;},0);
+var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,Object.keys(files).length,true);end.setUint16(10,Object.keys(files).length,true);end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:"application/zip"});}
+$("dlZip").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(zipBlob(generatedFiles()));a.download="blogflame-desktop-export.zip";a.click();};
+$("importFile").onchange=function(){var f=$("importFile").files[0];if(!f)return;f.text().then(function(t){state=JSON.parse(t);save();refresh();alert("Imported.");});};
+$("ghPublish").onclick=function(){var token=$("ghToken").value;sessionStorage.setItem("blogflame-token",token);var files=generatedFiles(),names=Object.keys(files),done=0;
+$("ghStatus").textContent="Publishing "+names.length+" files...";
+function put(i){if(i>=names.length){$("ghStatus").textContent="Published. GitHub Pages will rebuild shortly.";return;}
+var name=names[i],url="https://api.github.com/repos/"+$("ghOwner").value+"/"+$("ghRepo").value+"/contents/"+name;
+fetch(url,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}}).then(function(r){return r.ok?r.json():null;}).then(function(existing){
+var body={message:"BlogFlame Desktop Client update: "+name,branch:$("ghBranch").value,content:btoa(unescape(encodeURIComponent(files[name])))};
+if(existing&&existing.sha)body.sha=existing.sha;
+return fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});})
+.then(function(r){if(!r.ok)throw new Error(name+" returned "+r.status);done++;$("ghStatus").textContent="Published "+done+" of "+names.length+" files.";put(i+1);}).catch(function(e){$("ghStatus").textContent="Stopped: "+e.message;});}
+put(0);};
+refresh();
+</script></body></html>

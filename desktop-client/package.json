@@ -1,0 +1,9 @@
+{
+  "name": "blogflame-desktop-client",
+  "version": "1.0.0",
+  "description": "BlogFlame Desktop Client for blog admins",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": { "appId": "io.github.warrenwoodhouse.blogflame", "productName": "BlogFlame Desktop Client", "files": ["index.html", "main.js", "package.json"] }
+}
