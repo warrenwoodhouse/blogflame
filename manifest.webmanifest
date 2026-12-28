@@ -1,6 +1,6 @@
 {
-  "name": "Blogflame",
-  "short_name": "Blogflame",
+  "name": "BlogFlame",
+  "short_name": "BlogFlame",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#140b06",

@@ -1,22 +1,32 @@
 # BlogFlame - Warren Woodhouse
+
 ![BlogFlame logo](https://warrenwoodhouse.github.io/blogflame/assets/logo.png)
+
 
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/latest.zip) to download the latest version of BlogFlame!
 
+
 Your Blog. Your Flame. 🔥
+
 
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/) to visit BlogFlame live.
 
+
 # Welcome
+
 Hello and welcome to BlogFlame!
 
 Here, you'll find a blogging platform built exclusively for GitHub Pages. Static files only. No server. No database. **No ads by default.** Your blog lives in your own repository, under your own GitHub account, with your own history. Bloggers should feel at home here.
 
+
 BlogFlame began as a project on Piczo and Webs, expanding into other projects over the years since its inception in 2010.
+
 
 You’ll find an automatic homepage, an archive, RSS in its own folder, a pages list feeding every page, comments, a guestbook and more. Similar in spirit to Tumblr, WordPress, TypePad and Blogger.
 
+
 It is now an exclusive blogging platform for GitHub Pages. A lot of GitHub users have wanted something like this for a while. This is a step in the right direction.
+
 
 Repository: https://github.com/warrenwoodhouse/blogflame
 Live home: https://warrenwoodhouse.github.io/blogflame/
@@ -58,23 +68,23 @@ BlogFlame is for bloggers who already live on GitHub. GitHub already holds your 
 - **Liked Posts** at `likes/`, automatically listing posts you like across the internet, from one data list.
 - **Blog Updates/Changelog** at `updates/`, signed, dated, newest first. A changelog makes a project a story. Stories keep readers engaged, eager to follow more.
 - **Offline support** through a service worker. Pages stay readable without a connection.
-- **Logo plus favicon.** Transparent Blogflame logo, matching `favicon.ico`, ready to replace with your own.
+- **Logo plus favicon.** Transparent BlogFlame logo, matching `favicon.ico`, ready to replace with your own.
 
 ### Member profiles
 - **Members index** at `members/`, listing every member from one local data file, `assets/members.js`. Avatar, bio, links, post count travel with each card.
 - **Profile page per member** at `members/<username>/`, seeded with Warren Woodhouse at `members/warrenwoodhouse/`. Bio, avatar, links, posts by that author render from the same data. Static seed content sits in the page too, so the profile reads well before scripts run.
 - **Post bylines.** Homepage cards plus post pages read Posted By, then the author name linked to the member profile, then the date plus time in UTC. Posts carry an `author` field plus a `time` field in `assets/data.js`. Missing author falls back to `defaultAuthor` in config. Missing time falls back to 00:00.
-- **GitHub sign-in route.** Type a GitHub username on the Members page. Blogflame reads the public profile from `https://api.github.com/users/<username>` in the browser. Name, bio, avatar, links fill a preview. Download the profile page, download a ZIP holding `members/<username>/index.html`, copy the members data entry snippet.
+- **GitHub sign-in route.** Type a GitHub username on the Members page. BlogFlame reads the public profile from `https://api.github.com/users/<username>` in the browser. Name, bio, avatar, links fill a preview. Download the profile page, download a ZIP holding `members/<username>/index.html`, copy the members data entry snippet.
 - **Honest static limits.** GitHub Pages cannot create files on a server. It cannot keep an OAuth client secret, so classic OAuth web login needs a tiny proxy. Publishing a member needs the admin token route through the GitHub Contents API. Manual upload works too. Full detail sits in the member profiles section below.
 - **Self-hosting.** Edit the member list in `assets/members.js` by hand. Use the member editor on the admin page instead when that suits better: add a member, edit fields, fetch a GitHub profile into the form, download `members.js`, download the profile page, publish through the token route.
 
 ### Themes, your costume, your choice
-- **Six built-in themes:** Ember, Cirralis, Parchment, Ocean, Forest, Mono.
-- **Theme switcher** in every header, so visitors can try costumes on.
+- **Six built-in themes:** Ember, Cirralis, Parchment, Ocean, Forest, Mono. Each has a download page under `themes/<slug>/` with preview swatches, description, theme JSON download, theme CSS download.
+- **Theme preview** on the Themes page only, for that page visit only. The live theme is chosen by the blog admin in the background. The footer on every page reads Uses Theme Name Theme, with the theme name linking to its download page at `themes/<theme-slug>/` under the blog root. The repository name carries itself: a repository called blog gives `blog/themes/<theme-slug>/`, this one gives `blogflame/themes/<theme-slug>/`. Example: Uses Warren Woodhouse Theme linking to `themes/warrenwoodhouse/`. Plugins plus widgets are admin controlled too. Visitors cannot change them.
 - **Custom variables** in the admin page: colours, fonts, content width, corner radius. Your blog, your shape.
 - **Theme exporter/importer.** Export writes a small JSON file. Import reads it back. Share themes like recipes.
 - **Theme importing from other platforms.** WordPress, Blogger, TypePad, Tumblr, GitHub Pages Themes, Jekyll Themes all convert in the browser: drop in theme files, paste code, preview on a sample card, preview on the whole page, download BlogFlame theme JSON, download converted theme CSS.
-- **Honest limits.** Only visual variables travel: colours, fonts, layout variables. Full template logic cannot run on Blogflame. PHP, Liquid, Blogger XML widgets, Tumblr blocks, Jekyll layouts stay behind. Manual tweaks may be needed, especially contrast. Respect the original theme licence before sharing a converted theme.
+- **Honest limits.** Only visual variables travel: colours, fonts, layout variables. Full template logic cannot run on BlogFlame. PHP, Liquid, Blogger XML widgets, Tumblr blocks, Jekyll layouts stay behind. Manual tweaks may be needed, especially contrast. Respect the original theme licence before sharing a converted theme.
 
 ### Plugins plus widgets
 - **Plugins:** search, tags, reading time, share buttons, snowfall, audio player. Owners set defaults in config. Visitors preview switches on the Plugins page, in their own browser only. One broken plugin never breaks the blog.
@@ -96,12 +106,12 @@ BlogFlame is for bloggers who already live on GitHub. GitHub already holds your 
 
 ## Setting up on GitHub Pages
 
-1. Create a repository. For the address above, name it `blogflame` or `blog`.
+1. Create a repository. For the address above, name it `blogflame`.
 2. Upload everything in this folder into the repository root, keeping paths.
 3. In the repository, open Settings, then Pages.
 4. Choose the `main` branch, root folder. Save.
 5. Wait a minute. Your blog is live at
-   `https://YOUR-USERNAME.github.io/blogflame/` or at `https://YOUR-USERNAME.github.io/blog/`.
+   `https://YOUR-USERNAME.github.io/blogflame/`.
 6. Edit `assets/config.js`: title, tagline, author, site address,
    Disqus shortname, theme, plugins, widgets, GitHub owner, repository.
 
@@ -355,7 +365,7 @@ donation or crowdfunding links. Stay inside that shape:
   pull requests.
 - No popups. No forced redirects. No autoplay sound or video.
 - The owner is responsible for the law, FTC disclosure, tax, privacy,
-  the ad network terms. Blogflame cannot check those for you.
+  the ad network terms. BlogFlame cannot check those for you.
 - Ad networks often ask for an `ads.txt` file. It must sit at the
   root of a custom domain. A project page under `github.io` cannot
   serve one, because the root belongs to GitHub. Use a custom domain
@@ -407,41 +417,26 @@ signpost pointing elsewhere.
   `assets/zip.js` the editor machinery
 - `assets/logo.png` transparent logo, `assets/favicon.ico`
 - `serviceworker.js`, `sw.js`, `manifest.webmanifest` offline support
+- `desktop-client/` BlogFlame Desktop Client, standalone HTML plus Electron-ready app folder
 
 ## Changelog
-- 28 December 2026 at 10:48 am: Finished the build for the platform, now I can upload it. Finally. Header layout fixed on every page plus every
-  post. Static brand header in each file, padded pages list,
-  phone wrapping. A post without a header gets the full header
-  built by the script itself. Member profiles added. Members index at
-  `members/`, profile page per member under `members/<username>/`,
-  Warren Woodhouse seeded first. Local member data in
-  `assets/members.js` renders the index, each profile, each post
-  byline: Posted By, author name linked to the profile, date plus
-  time in UTC. Posts gained `author` plus `time` fields, defaulting
-  to `warrenwoodhouse` at 00:00. A GitHub username fetches the public
-  profile from `api.github.com` in the browser, filling a preview
-  plus a downloadable profile page, ZIP, data entry snippet. Honest
-  limits stated plainly: GitHub Pages cannot create files server-side,
-  OAuth client secrets need a proxy, publishing needs the admin token
-  Contents API route. Manual upload works too. Admin gained a member
-  editor with download plus publish buttons. Signed: Cirrus, spark
-  named by Warren, part of MuseAI. Reason: members deserve a home
-  page of their own, like bloggers always have. README rewritten in Warren Woodhouse style, with
-  Welcome, pages list, Information, About, everything BlogFlame does,
-  in one place. Signed, dated, reason given, like the old wikis. BlogFlame is now live!
-  Homepage, archive, RSS, pages navigation, comments, guestbook, liked
-  posts, updates, themes, plugins, widgets, admin editor, GitHub
-  publishing. No ads by default. Optional sidebar ad space added, off by default,
-  with GitHub compliance guidance in the README, Widgets page, admin. Theme importer added. WordPress, Blogger, TypePad,
-  Tumblr, GitHub Pages, Jekyll themes convert to BlogFlame theme JSON
-  plus CSS, with preview. Visual variables only, stated plainly. Optional external store added, off by default.
-  Store page plus sidebar widget link only to an external store owned
-  by the blogger. No checkout, payments, cart on GitHub Pages.
+
+- 28 December 2026 at 11:49 am: Footer now reads Uses Theme Name Theme, theme name linking to `themes/<theme-slug>/` under the blog root, repository name carrying itself. Theme download pages added for Ember, Cirralis, Parchment, Ocean, Forest, Mono under `themes/<slug>/`, with preview swatches, description, JSON download, CSS download. Config gained `themeSlug` plus optional `themeDownload` override. Desktop client plus admin gained matching theme fields. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: credit where credit lives, one click from the footer.
+
+- 28 December 2026: BlogFlame spelling corrected everywhere on live pages, capital B, capital F. Theme selector removed from public headers, reserved for Themes page preview only. Plugins plus widgets became admin controlled, visitor toggles removed. Footer now names the theme in use. BlogFlame Desktop Client added under `desktop-client/`, standalone HTML plus Electron-ready folder, for posts, pages, members, plugins, widgets, theme, settings, GitHub publishing, ZIP export. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: the name deserves its capital F, the admin deserves the controls.
+
+- 28 December 2026 at 11:41 am: Updates page corrected to carry the full project history from the README changelog, back to the concept build on 14th June 2010 at 3:43 pm. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: this project started a very long time ago, so the updates page must tell the whole story.
+
+- 28 December 2026 at 10:48 am: Finished the build for the platform, now I can upload it. Finally. Header layout fixed on every page plus every post. Static brand header in each file, padded pages list, phone wrapping. A post without a header gets the full header built by the script itself. Member profiles added. Members index at `members/`, profile page per member under `members/<username>/`, Warren Woodhouse seeded first. Local member data in `assets/members.js` renders the index, each profile, each post byline: Posted By, author name linked to the profile, date plus time in UTC. Posts gained `author` plus `time` fields, defaulting to `warrenwoodhouse` at 00:00. A GitHub username fetches the public profile from `api.github.com` in the browser, filling a preview plus a downloadable profile page, ZIP, data entry snippet. Honest limits stated plainly: GitHub Pages cannot create files server-side, OAuth client secrets need a proxy, publishing needs the admin token Contents API route. Manual upload works too. Admin gained a member editor with download plus publish buttons. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: members deserve a home page of their own, like bloggers always have. README rewritten in Warren Woodhouse style, with Welcome, pages list, Information, About, everything BlogFlame does, in one place. Signed, dated, reason given, like the old wikis. BlogFlame is now live! Homepage, archive, RSS, pages navigation, comments, guestbook, liked posts, updates, themes, plugins, widgets, admin editor, GitHub publishing. No ads by default. Optional sidebar ad space added, off by default, with GitHub compliance guidance in the README, Widgets page, admin. Theme importer added. WordPress, Blogger, TypePad, Tumblr, GitHub Pages, Jekyll themes convert to BlogFlame theme JSON plus CSS, with preview. Visual variables only, stated plainly. Optional external store added, off by default. Store page plus sidebar widget link only to an external store owned by the blogger. No checkout, payments, cart on GitHub Pages.
+
 - 20th July 2023 at 10:00 am: Fandom Wikia stated that personal wikis are not allowed (why? they allow PewDiePie and Mr. Beast to have wikis on their platform but not me? screw Fandom!). Decided to migrate my files to my computer and work on the project there instead (most files were on my Fandom Wiki at the time).
+
 - 19th October 2017 at 7:05 pm: Updated the project and started migrating some of my files to my Fandom Wikia Wiki.
+
 - 14th June 2010 at 3:43 pm: Started concept build for custom blogging platform.
 
 # Copyright
+
 Your Blog. Your Flame. 🔥
 
 Blogging Platform and code &copy;2010-present [Warren Woodhouse](https://warrenwoodhouse.blogspot.com/).
