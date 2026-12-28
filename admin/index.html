@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin - Blogflame</title>
-<meta name="description" content="Blogflame admin editor.">
+<title>Admin - BlogFlame</title>
+<meta name="description" content="BlogFlame admin editor.">
 <meta name="robots" content="noindex">
-<link rel="alternate" type="application/rss+xml" title="Blogflame - RSS" href="https://warrenwoodhouse.github.io/blogflame/rss/index.xml">
+<link rel="alternate" type="application/rss+xml" title="BlogFlame - RSS" href="https://warrenwoodhouse.github.io/blogflame/rss/index.xml">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../assets/themes.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="site"><div class="header-inner"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="Blogflame"></a><nav class="pages" aria-label="Pages"><a href="../index.html">Home</a><a href="../archive/">Archive</a><a href="../rss/">RSS</a></nav></div></header>
+<header class="site"><div class="header-inner"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="BlogFlame"></a><nav class="pages" aria-label="Pages"><a href="../index.html">Home</a><a href="../archive/">Archive</a><a href="../rss/">RSS</a></nav></div></header>
 <main>
 <p class="kicker">Admin</p>
 <h1>Write, tune, publish</h1>
@@ -68,7 +68,7 @@
 
 <h2>GitHub login, publishing</h2>
 <div class="notice">
-<p><strong>The honest part first.</strong> GitHub Pages serves static files only. It cannot keep an OAuth client secret, so the classic web login flow needs a tiny proxy somewhere. Blogflame gives you three routes.</p>
+<p><strong>The honest part first.</strong> GitHub Pages serves static files only. It cannot keep an OAuth client secret, so the classic web login flow needs a tiny proxy somewhere. BlogFlame gives you three routes.</p>
 <ul>
 <li><strong>Token route, works today.</strong> Create a fine-grained personal access token on GitHub with Contents read plus write permission for this one repository. Paste it below. It stays in this browser session, goes only to api.github.com, never enters the repository.</li>
 <li><strong>Device login.</strong> Register an OAuth app, put its client id in settings below, press the device button. GitHub shows a code, you approve it, the token lands here. Browsers may block this through CORS.</li>
@@ -119,10 +119,10 @@
 
 <h2>Optional store, external only</h2>
 <div class="notice">
-<p><strong>Off by default.</strong> Blogflame never runs a shop on GitHub Pages. No checkout, payments, cart here. This links only to an external store owned by you, such as Shopify or Etsy.</p>
+<p><strong>Off by default.</strong> BlogFlame never runs a shop on GitHub Pages. No checkout, payments, cart here. This links only to an external store owned by you, such as Shopify or Etsy.</p>
 <p>GitHub Pages primarily showcase personal or organisational projects. Pages must not become primarily e-commerce or business hosting. Blog content stays primary. Transactions happen on the external store.</p>
 <ul>
-<li>Link only to a store you own. Label it clearly as external. Blogflame does that for you.</li>
+<li>Link only to a store you own. Label it clearly as external. BlogFlame does that for you.</li>
 <li>You are responsible for consumer law, taxes, refunds, delivery, platform terms, disclosure.</li>
 <li>Keep product showcase small, secondary to posts. No spam, deceptive pricing, pressure selling.</li>
 </ul>
@@ -134,7 +134,7 @@
 <label class="field"><span>Store description</span><input type="text" id="set-store-description" placeholder="Handmade things, made slowly."></label>
 <label class="field"><span>Product showcase, optional. One product per line: name | price text | image address | external product address</span><textarea id="set-store-products" placeholder="Warm mug | £12 | https://example.com/mug.png | https://your-store.example/mug"></textarea></label>
 
-<h2>Plugins, defaults for visitors</h2>
+<h2>Plugins, admin controlled</h2>
 <div id="set-plugins"></div>
 
 <h2>Theme</h2>
@@ -146,6 +146,10 @@
 <option value="forest">Forest</option>
 <option value="mono">Mono</option>
 </select></label>
+<label class="field"><span>Theme name shown in footer</span><input type="text" id="set-theme-name" placeholder="Ember"></label>
+<label class="field"><span>Theme slug for the footer download link, themes/&lt;slug&gt;/</span><input type="text" id="set-theme-slug" placeholder="ember"></label>
+<label class="field"><span>Theme download path override, optional. Blank uses themes/&lt;slug&gt;/ under this blog root</span><input type="text" id="set-theme-download" placeholder="themes/warrenwoodhouse/"></label>
+<p>Footer reads Uses Theme Name Theme, theme name linking to its download page. The path sits under the blog root, so a repository called blog gives blog/themes/&lt;slug&gt;/ by itself.</p>
 <p>Custom colours override the theme. Leave a box blank to keep the theme value.</p>
 <div id="custom-css"></div>
 <div class="row">
