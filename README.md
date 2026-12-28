@@ -2,15 +2,21 @@
 
 ![BlogFlame logo](https://warrenwoodhouse.github.io/blogflame/assets/logo.png)
 
-
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/latest.zip) to download the latest version of BlogFlame!
 
+If you’ve installed this entire project on your own GitHub repository using the latest version of the main ZIP Folder, you can access the Desktop Client using the `index.html` page located in the `desktop-client` subfolder.
 
 Your Blog. Your Flame. 🔥
 
-
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/) to visit BlogFlame live.
 
+[CLICK HERE](https://github.com/warrenwoodhouse/blogflame) to check out the official repository and its releases.
+
+# Pages
+* [Official Website](https://github.com/warrenwoodhouse/blogflame)
+* [Official Blog](https://warrenwoodhouse.blogspot.com/search/label/blogflame)
+* [Wiki](https://github.com/warrenwoodhouse/blogflame/wiki)
+* [Demo](https://warrenwoodhouse.github.io/blogflame)
 
 # Welcome
 
@@ -27,30 +33,11 @@ You’ll find an automatic homepage, an archive, RSS in its own folder, a pages 
 
 It is now an exclusive blogging platform for GitHub Pages. A lot of GitHub users have wanted something like this for a while. This is a step in the right direction.
 
-
-Repository: https://github.com/warrenwoodhouse/blogflame
-Live home: https://warrenwoodhouse.github.io/blogflame/
-
 ## Follow
 <a href="https://github.com/warrenwoodhouse" target="_blank"><img src="https://img.shields.io/github/followers/warrenwoodhouse?style=for-the-badge&logo=github&label=Follow%20Warren%20Woodhouse&labelColor=ff0000&color=grey&cacheSeconds=3600"></a>
 
 ## Status
 <a href="https://github.com/warrenwoodhouse/blogflame/commits" target="_blank"><img src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/blogflame?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a>
-
-# pages
-* [Homepage](https://warrenwoodhouse.github.io/blogflame/)
-* [About](https://warrenwoodhouse.github.io/blogflame/about.html)
-* [Members](https://warrenwoodhouse.github.io/blogflame/members/)
-* [Warren Woodhouse profile](https://warrenwoodhouse.github.io/blogflame/members/warrenwoodhouse/)
-* [Guestbook](https://warrenwoodhouse.github.io/blogflame/guestbook/)
-* [Liked Posts](https://warrenwoodhouse.github.io/blogflame/likes/)
-* [Themes](https://warrenwoodhouse.github.io/blogflame/themes/)
-* [Plugins](https://warrenwoodhouse.github.io/blogflame/plugins/)
-* [Widgets](https://warrenwoodhouse.github.io/blogflame/widgets/)
-* [Blog Updates/Changelog](https://warrenwoodhouse.github.io/blogflame/updates/)
-* [Archive](https://warrenwoodhouse.github.io/blogflame/archive/)
-* [RSS](https://warrenwoodhouse.github.io/blogflame/rss/)
-* [Admin](https://warrenwoodhouse.github.io/blogflame/admin/)
 
 # Information
 ## About
