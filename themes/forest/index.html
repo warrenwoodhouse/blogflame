@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest Theme - BlogFlame</title>
+<meta name="description" content="Download the Forest theme for BlogFlame.">
+<link rel="alternate" type="application/rss+xml" title="BlogFlame - RSS" href="../../rss/index.xml">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/themes.css">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="header-inner"><a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="BlogFlame"></a><nav class="pages" aria-label="Pages"><a href="../../index.html">Home</a><a href="../">Themes</a><a href="../../archive/">Archive</a><a href="../../rss/">RSS</a></nav></div></header>
+<main>
+<p class="kicker">Theme download</p>
+<h1>Forest Theme</h1>
+<p class="lede">Under trees, soft light. Dark green ground, leaf accent, gold highlights, Georgia serif reading.</p>
+<p>By BlogFlame. Built in, free to use on your BlogFlame blog. The footer link lands here because this page lives at <code>themes/forest/</code> under the blog root, whatever the repository is called.</p>
+<section class="card"><h2>Preview swatches</h2><p><span class="swatch" title="--bg: #0a140d" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#0a140d;border:1px solid var(--line)"></span><span class="swatch" title="--bg2: #17301f" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#17301f;border:1px solid var(--line)"></span><span class="swatch" title="--panel: #102016" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#102016;border:1px solid var(--line)"></span><span class="swatch" title="--text: #edf5e9" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#edf5e9;border:1px solid var(--line)"></span><span class="swatch" title="--muted: #b7cbb2" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#b7cbb2;border:1px solid var(--line)"></span><span class="swatch" title="--accent: #7fc96b" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#7fc96b;border:1px solid var(--line)"></span><span class="swatch" title="--accent2: #f2c14e" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#f2c14e;border:1px solid var(--line)"></span><span class="swatch" title="--button: #7fc96b" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#7fc96b;border:1px solid var(--line)"></span><span class="swatch" title="--button-text: #0d2008" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#0d2008;border:1px solid var(--line)"></span></p>
+<p><button type="button" class="button" id="preview">Preview Forest on this page</button></p>
+<p class="meta">Preview lasts for this page visit only. The live theme stays an admin setting.</p></section>
+<section class="card"><h2>Download</h2>
+<p><button type="button" class="button" id="dl-json">Download theme JSON</button> <button type="button" class="button ghost" id="dl-css">Download theme CSS</button></p>
+<p>JSON imports through the admin theme importer. CSS pastes into <code>assets/themes.css</code>. To make it live, the admin sets <code>theme</code>, <code>themeName</code>, <code>themeSlug</code> in <code>assets/config.js</code>. Picking it in the desktop client.</p></section>
+<section class="card"><h2>Variables</h2><table><tr><td><code>--bg</code></td><td><code>#0a140d</code></td></tr><tr><td><code>--bg2</code></td><td><code>#17301f</code></td></tr><tr><td><code>--panel</code></td><td><code>#102016</code></td></tr><tr><td><code>--text</code></td><td><code>#edf5e9</code></td></tr><tr><td><code>--muted</code></td><td><code>#b7cbb2</code></td></tr><tr><td><code>--accent</code></td><td><code>#7fc96b</code></td></tr><tr><td><code>--accent2</code></td><td><code>#f2c14e</code></td></tr><tr><td><code>--line</code></td><td><code>rgba(127,201,107,.32)</code></td></tr><tr><td><code>--button</code></td><td><code>#7fc96b</code></td></tr><tr><td><code>--button-text</code></td><td><code>#0d2008</code></td></tr><tr><td><code>--font</code></td><td><code>Georgia,'Times New Roman',serif</code></td></tr></table></section>
+<p><a href="../">All themes</a></p>
+</main>
+<footer></footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/data.js"></script>
+<script src="../../assets/plugins.js"></script>
+<script src="../../assets/widgets.js"></script>
+<script src="../../assets/members.js"></script>
+<script src="../../assets/blogflame.js"></script>
+<script>
+var THEME_JSON = {
+  "name": "forest",
+  "label": "Forest",
+  "slug": "forest",
+  "author": "BlogFlame",
+  "custom": {
+    "--bg": "#0a140d",
+    "--bg2": "#17301f",
+    "--panel": "#102016",
+    "--text": "#edf5e9",
+    "--muted": "#b7cbb2",
+    "--accent": "#7fc96b",
+    "--accent2": "#f2c14e",
+    "--line": "rgba(127,201,107,.32)",
+    "--button": "#7fc96b",
+    "--button-text": "#0d2008",
+    "--font": "Georgia,'Times New Roman',serif"
+  }
+};
+var THEME_CSS = "/* Forest theme for BlogFlame. Paste into assets/themes.css. Set these variables as customCss in config.js. */\n[data-theme=\"forest\"]{\n  --bg:#0a140d;\n  --bg2:#17301f;\n  --panel:#102016;\n  --text:#edf5e9;\n  --muted:#b7cbb2;\n  --accent:#7fc96b;\n  --accent2:#f2c14e;\n  --line:rgba(127,201,107,.32);\n  --button:#7fc96b;\n  --button-text:#0d2008;\n  --font:Georgia,'Times New Roman',serif;\n}\n";
+function save(name, text, type) { var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); }
+document.getElementById("preview").addEventListener("click", function(){ document.documentElement.setAttribute("data-theme","forest"); });
+document.getElementById("dl-json").addEventListener("click", function(){ save("blogflame-theme-forest.json", JSON.stringify(THEME_JSON,null,2), "application/json"); });
+document.getElementById("dl-css").addEventListener("click", function(){ save("blogflame-theme-forest.css", THEME_CSS, "text/css"); });
+</script>
+</body>
+</html>
