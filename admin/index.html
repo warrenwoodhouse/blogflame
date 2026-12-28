@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Blogflame</title>
+<meta name="description" content="Blogflame admin editor.">
+<meta name="robots" content="noindex">
+<link rel="alternate" type="application/rss+xml" title="Blogflame - RSS" href="https://warrenwoodhouse.github.io/blogflame/rss/index.xml">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/themes.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="header-inner"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="Blogflame"></a><nav class="pages" aria-label="Pages"><a href="../index.html">Home</a><a href="../archive/">Archive</a><a href="../rss/">RSS</a></nav></div></header>
+<main>
+<p class="kicker">Admin</p>
+<h1>Write, tune, publish</h1>
+<p class="lede">Everything on this page runs in your browser. Nothing is sent anywhere until you press a publish button.</p>
+<p id="admin-status" class="notice" role="status">Ready when you are.</p>
+
+<h2>New post</h2>
+<label class="field"><span>Title</span><input type="text" id="post-title" placeholder="A fine title"></label>
+<label class="field"><span>Slug, used in the address</span><input type="text" id="post-slug" placeholder="a-fine-title"></label>
+<label class="field"><span>Date</span><input type="date" id="post-date"></label>
+<label class="field"><span>Time, UTC</span><input type="time" id="post-time" value="00:00"></label>
+<label class="field"><span>Author username, from the member list</span><input type="text" id="post-author" value="warrenwoodhouse" list="member-usernames"></label>
+<datalist id="member-usernames"></datalist>
+<label class="field"><span>Excerpt, shown on the homepage</span><input type="text" id="post-excerpt" placeholder="One warm sentence."></label>
+<label class="field"><span>Tags, separated by commas</span><input type="text" id="post-tags" placeholder="notes, life"></label>
+<label class="field"><span>Post body, Markdown</span><textarea id="post-body" placeholder="Write here. **Bold**, *italic*, ## headings, - lists, > quotes."></textarea></label>
+<div class="row">
+<button type="button" class="button ghost" id="post-preview-btn">Preview</button>
+<button type="button" class="button ghost" id="download-post">Download post file</button>
+<button type="button" class="button" id="export-zip">Export ZIP</button>
+</div>
+<article id="post-preview" class="notice"></article>
+
+
+<h2>Members, profile pages</h2>
+<div class="notice">
+<p><strong>Self-hosting, plainly.</strong> Member profiles live in <code>assets/members.js</code> plus one page per member under <code>members/&lt;username&gt;/</code>. Edit that data file by hand when you like. This editor does the same job with buttons.</p>
+<p>GitHub Pages cannot create files on a server. It cannot keep an OAuth client secret either, so classic OAuth web login needs a tiny proxy. Fetching a public GitHub profile below needs no login. Publishing a member uses the token route further down this page, through the GitHub Contents API. Manual upload of the downloaded files works too.</p>
+</div>
+<label class="field"><span>Existing member</span><select id="member-select"></select></label>
+<label class="field"><span>Username, used in the profile address</span><input type="text" id="member-username" placeholder="warrenwoodhouse"></label>
+<label class="field"><span>Display name</span><input type="text" id="member-name" placeholder="Warren Woodhouse"></label>
+<label class="field"><span>GitHub username</span><input type="text" id="member-github" placeholder="warrenwoodhouse"></label>
+<label class="field"><span>Bio</span><textarea id="member-bio" placeholder="One warm sentence about this member."></textarea></label>
+<label class="field"><span>Avatar address, blank uses the GitHub avatar</span><input type="url" id="member-avatar" placeholder="https://github.com/warrenwoodhouse.png"></label>
+<label class="field"><span>Location, optional</span><input type="text" id="member-location"></label>
+<label class="field"><span>Member since, optional</span><input type="date" id="member-joined"></label>
+<label class="field"><span>Links, one per line: label | address</span><textarea id="member-links" placeholder="GitHub | https://github.com/warrenwoodhouse"></textarea></label>
+<div class="row">
+<button type="button" class="button ghost" id="member-fetch-github">Fetch from GitHub</button>
+<button type="button" class="button" id="member-save">Add member to list</button>
+<button type="button" class="button ghost" id="member-remove">Remove member from list</button>
+</div>
+<div class="row">
+<button type="button" class="button ghost" id="member-download-data">Download members.js</button>
+<button type="button" class="button ghost" id="member-download-page">Download profile page</button>
+<button type="button" class="button ghost" id="member-download-zip">Download member ZIP</button>
+<button type="button" class="button" id="member-publish-github">Publish member to GitHub</button>
+</div>
+<article id="member-preview" class="notice"></article>
+<label class="field"><span>Members data entry, for pasting into assets/members.js by hand</span><textarea id="member-snippet" readonly></textarea></label>
+
+<h2>GitHub login, publishing</h2>
+<div class="notice">
+<p><strong>The honest part first.</strong> GitHub Pages serves static files only. It cannot keep an OAuth client secret, so the classic web login flow needs a tiny proxy somewhere. Blogflame gives you three routes.</p>
+<ul>
+<li><strong>Token route, works today.</strong> Create a fine-grained personal access token on GitHub with Contents read plus write permission for this one repository. Paste it below. It stays in this browser session, goes only to api.github.com, never enters the repository.</li>
+<li><strong>Device login.</strong> Register an OAuth app, put its client id in settings below, press the device button. GitHub shows a code, you approve it, the token lands here. Browsers may block this through CORS.</li>
+<li><strong>Proxy route.</strong> Point the proxy address at a tiny serverless function forwarding the two device endpoints. The README carries a ready-made example.</li>
+</ul>
+</div>
+<label class="field"><span>GitHub token, session only, never stored in the repo</span><input type="password" id="gh-token" autocomplete="off" placeholder="github_pat_..."></label>
+<div class="row">
+<button type="button" class="button ghost" id="gh-check">Check token</button>
+<button type="button" class="button ghost" id="gh-device">Device login</button>
+<button type="button" class="button" id="gh-publish">Publish post to GitHub</button>
+<button type="button" class="button ghost" id="gh-save-config">Save settings to GitHub</button>
+</div>
+<label class="field"><span>Repository owner</span><input type="text" id="gh-owner"></label>
+<label class="field"><span>Repository name</span><input type="text" id="gh-repo"></label>
+<label class="field"><span>Branch</span><input type="text" id="gh-branch"></label>
+<label class="field"><span>Path prefix inside the repository, blank when the blog is the repository root</span><input type="text" id="gh-prefix" placeholder=""></label>
+<label class="field"><span>OAuth app client id, only for device login</span><input type="text" id="gh-clientid"></label>
+<label class="field"><span>OAuth proxy address, optional</span><input type="url" id="gh-proxy" placeholder="https://your-proxy.example/"></label>
+
+<h2>Blog settings</h2>
+<label class="field"><span>Blog title</span><input type="text" id="set-title"></label>
+<label class="field"><span>Tagline</span><input type="text" id="set-tagline"></label>
+<label class="field"><span>Author</span><input type="text" id="set-author"></label>
+<label class="field"><span>Description, used in RSS</span><input type="text" id="set-description"></label>
+<label class="field"><span>Site address, with trailing slash</span><input type="url" id="set-siteurl"></label>
+<label class="field"><span>Disqus shortname, blank switches comments off</span><input type="text" id="set-disqus"></label>
+<div class="row"><button type="button" class="button" id="download-config">Download config.js</button></div>
+
+<h2>Optional ad space</h2>
+<div class="notice">
+<p><strong>Off by default.</strong> Leave it off for an ad-free blog. Switching it on is the owner's choice, with the owner's responsibility.</p>
+<p>GitHub Acceptable Use Policies, section 10, do not generally prohibit advertising. The primary focus must not be advertising or promotional marketing. GitHub Pages primarily showcase personal or organisational projects. Some monetisation is permitted, such as donation or crowdfunding.</p>
+<ul>
+<li>Blog content stays primary. Keep adverts secondary, in the sidebar.</li>
+<li>Adverts are labelled Advertisement automatically. Paid image links get rel="sponsored noopener".</li>
+<li>No spam, deceptive promotion, get-rich-quick schemes, advertising in other people's accounts.</li>
+<li>No popups, forced redirects, autoplay.</li>
+<li>You are responsible for the law, FTC disclosure, your ad network terms.</li>
+<li>ads.txt must sit at a custom domain root. A github.io project page cannot serve one.</li>
+</ul>
+</div>
+<label class="field"><span><input type="checkbox" id="set-ads-enabled"> Enable sidebar ad space</span></label>
+<label class="field"><span>Ad code, pasted from your ad network, optional</span><textarea id="set-ads-html" placeholder="Paste ad network code here. Leave blank to use an image advert below."></textarea></label>
+<label class="field"><span>Ad image address, optional</span><input type="url" id="set-ads-image" placeholder="https://example.com/advert.png"></label>
+<label class="field"><span>Ad link address, optional</span><input type="url" id="set-ads-link" placeholder="https://example.com/"></label>
+<label class="field"><span>Ad image alt text</span><input type="text" id="set-ads-alt" placeholder="Advertisement"></label>
+
+<h2>Optional store, external only</h2>
+<div class="notice">
+<p><strong>Off by default.</strong> Blogflame never runs a shop on GitHub Pages. No checkout, payments, cart here. This links only to an external store owned by you, such as Shopify or Etsy.</p>
+<p>GitHub Pages primarily showcase personal or organisational projects. Pages must not become primarily e-commerce or business hosting. Blog content stays primary. Transactions happen on the external store.</p>
+<ul>
+<li>Link only to a store you own. Label it clearly as external. Blogflame does that for you.</li>
+<li>You are responsible for consumer law, taxes, refunds, delivery, platform terms, disclosure.</li>
+<li>Keep product showcase small, secondary to posts. No spam, deceptive pricing, pressure selling.</li>
+</ul>
+</div>
+<label class="field"><span><input type="checkbox" id="set-store-enabled"> Enable external store</span></label>
+<label class="field"><span>Store name</span><input type="text" id="set-store-name" placeholder="My little shop"></label>
+<label class="field"><span>External store address</span><input type="url" id="set-store-url" placeholder="https://your-store.example/"></label>
+<label class="field"><span>Platform, such as Shopify or Etsy</span><input type="text" id="set-store-platform" placeholder="Etsy"></label>
+<label class="field"><span>Store description</span><input type="text" id="set-store-description" placeholder="Handmade things, made slowly."></label>
+<label class="field"><span>Product showcase, optional. One product per line: name | price text | image address | external product address</span><textarea id="set-store-products" placeholder="Warm mug | £12 | https://example.com/mug.png | https://your-store.example/mug"></textarea></label>
+
+<h2>Plugins, defaults for visitors</h2>
+<div id="set-plugins"></div>
+
+<h2>Theme</h2>
+<label class="field"><span>Default theme</span><select id="set-theme">
+<option value="ember">Ember</option>
+<option value="cirralis">Cirralis</option>
+<option value="parchment">Parchment</option>
+<option value="ocean">Ocean</option>
+<option value="forest">Forest</option>
+<option value="mono">Mono</option>
+</select></label>
+<p>Custom colours override the theme. Leave a box blank to keep the theme value.</p>
+<div id="custom-css"></div>
+<div class="row">
+<button type="button" class="button ghost" id="theme-preview">Preview theme</button>
+<button type="button" class="button ghost" id="theme-export">Export theme</button>
+<label class="button ghost">Import theme <input type="file" id="theme-import" accept="application/json" hidden></label>
+</div>
+<section data-theme-importer></section>
+</main>
+<footer></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/plugins.js"></script>
+<script src="../assets/markdown.js"></script>
+<script src="../assets/zip.js"></script>
+<script src="../assets/github.js"></script>
+<script src="../assets/widgets.js"></script>
+<script src="../assets/members.js"></script>
+<script src="../assets/blogflame.js"></script>
+<script src="../assets/theme-import.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>
