@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Theme - BlogFlame</title>
+<meta name="description" content="Download the Ocean theme for BlogFlame.">
+<link rel="alternate" type="application/rss+xml" title="BlogFlame - RSS" href="../../rss/index.xml">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/themes.css">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="header-inner"><a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="BlogFlame"></a><nav class="pages" aria-label="Pages"><a href="../../index.html">Home</a><a href="../">Themes</a><a href="../../archive/">Archive</a><a href="../../rss/">RSS</a></nav></div></header>
+<main>
+<p class="kicker">Theme download</p>
+<h1>Ocean Theme</h1>
+<p class="lede">Cold water, bright signal. Deep sea ground, cyan accent, gold highlights, clean system sans reading.</p>
+<p>By BlogFlame. Built in, free to use on your BlogFlame blog. The footer link lands here because this page lives at <code>themes/ocean/</code> under the blog root, whatever the repository is called.</p>
+<section class="card"><h2>Preview swatches</h2><p><span class="swatch" title="--bg: #04141f" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#04141f;border:1px solid var(--line)"></span><span class="swatch" title="--bg2: #0a3049" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#0a3049;border:1px solid var(--line)"></span><span class="swatch" title="--panel: #082233" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#082233;border:1px solid var(--line)"></span><span class="swatch" title="--text: #e6f4f8" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#e6f4f8;border:1px solid var(--line)"></span><span class="swatch" title="--muted: #a9c9d6" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#a9c9d6;border:1px solid var(--line)"></span><span class="swatch" title="--accent: #39c2d7" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#39c2d7;border:1px solid var(--line)"></span><span class="swatch" title="--accent2: #ffd166" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#ffd166;border:1px solid var(--line)"></span><span class="swatch" title="--button: #39c2d7" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#39c2d7;border:1px solid var(--line)"></span><span class="swatch" title="--button-text: #04222e" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#04222e;border:1px solid var(--line)"></span></p>
+<p><button type="button" class="button" id="preview">Preview Ocean on this page</button></p>
+<p class="meta">Preview lasts for this page visit only. The live theme stays an admin setting.</p></section>
+<section class="card"><h2>Download</h2>
+<p><button type="button" class="button" id="dl-json">Download theme JSON</button> <button type="button" class="button ghost" id="dl-css">Download theme CSS</button></p>
+<p>JSON imports through the admin theme importer. CSS pastes into <code>assets/themes.css</code>. To make it live, the admin sets <code>theme</code>, <code>themeName</code>, <code>themeSlug</code> in <code>assets/config.js</code>. Picking it in the desktop client.</p></section>
+<section class="card"><h2>Variables</h2><table><tr><td><code>--bg</code></td><td><code>#04141f</code></td></tr><tr><td><code>--bg2</code></td><td><code>#0a3049</code></td></tr><tr><td><code>--panel</code></td><td><code>#082233</code></td></tr><tr><td><code>--text</code></td><td><code>#e6f4f8</code></td></tr><tr><td><code>--muted</code></td><td><code>#a9c9d6</code></td></tr><tr><td><code>--accent</code></td><td><code>#39c2d7</code></td></tr><tr><td><code>--accent2</code></td><td><code>#ffd166</code></td></tr><tr><td><code>--line</code></td><td><code>rgba(57,194,215,.32)</code></td></tr><tr><td><code>--button</code></td><td><code>#39c2d7</code></td></tr><tr><td><code>--button-text</code></td><td><code>#04222e</code></td></tr><tr><td><code>--font</code></td><td><code>system-ui,-apple-system,'Segoe UI',sans-serif</code></td></tr></table></section>
+<p><a href="../">All themes</a></p>
+</main>
+<footer></footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/data.js"></script>
+<script src="../../assets/plugins.js"></script>
+<script src="../../assets/widgets.js"></script>
+<script src="../../assets/members.js"></script>
+<script src="../../assets/blogflame.js"></script>
+<script>
+var THEME_JSON = {
+  "name": "ocean",
+  "label": "Ocean",
+  "slug": "ocean",
+  "author": "BlogFlame",
+  "custom": {
+    "--bg": "#04141f",
+    "--bg2": "#0a3049",
+    "--panel": "#082233",
+    "--text": "#e6f4f8",
+    "--muted": "#a9c9d6",
+    "--accent": "#39c2d7",
+    "--accent2": "#ffd166",
+    "--line": "rgba(57,194,215,.32)",
+    "--button": "#39c2d7",
+    "--button-text": "#04222e",
+    "--font": "system-ui,-apple-system,'Segoe UI',sans-serif"
+  }
+};
+var THEME_CSS = "/* Ocean theme for BlogFlame. Paste into assets/themes.css. Set these variables as customCss in config.js. */\n[data-theme=\"ocean\"]{\n  --bg:#04141f;\n  --bg2:#0a3049;\n  --panel:#082233;\n  --text:#e6f4f8;\n  --muted:#a9c9d6;\n  --accent:#39c2d7;\n  --accent2:#ffd166;\n  --line:rgba(57,194,215,.32);\n  --button:#39c2d7;\n  --button-text:#04222e;\n  --font:system-ui,-apple-system,'Segoe UI',sans-serif;\n}\n";
+function save(name, text, type) { var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); }
+document.getElementById("preview").addEventListener("click", function(){ document.documentElement.setAttribute("data-theme","ocean"); });
+document.getElementById("dl-json").addEventListener("click", function(){ save("blogflame-theme-ocean.json", JSON.stringify(THEME_JSON,null,2), "application/json"); });
+document.getElementById("dl-css").addEventListener("click", function(){ save("blogflame-theme-ocean.css", THEME_CSS, "text/css"); });
+</script>
+</body>
+</html>
