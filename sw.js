@@ -1,7 +1,7 @@
 /* BlogFlame offline support. Cache first for blog files,
    network first for pages, so new posts still arrive promptly. */
-var CACHE = "blogflame-v8";
-var CORE = ["./", "./index.html", "./about.html", "./archive/", "./guestbook/", "./likes/", "./store/", "./updates/", "./members/", "./members/warrenwoodhouse/", "./themes/", "./themes/ember/", "./themes/cirralis/", "./themes/parchment/", "./themes/ocean/", "./themes/forest/", "./themes/mono/", "./plugins/", "./assets/config.js", "./assets/data.js", "./assets/members.js", "./assets/plugins.js", "./assets/blogflame.js", "./assets/themes.css", "./assets/style.css", "./assets/logo.png", "./assets/favicon.ico"];
+var CACHE = "blogflame-v10";
+var CORE = ["./", "./index.html", "./about.html", "./archive/", "./guestbook/", "./likes/", "./store/", "./updates/", "./members/", "./members/warrenwoodhouse/", "./themes/ember/", "./themes/cirralis/", "./themes/parchment/", "./themes/ocean/", "./themes/forest/", "./themes/mono/", "./assets/config.js", "./assets/data.js", "./assets/members.js", "./assets/plugins.js", "./assets/blogflame.js", "./assets/themes.css", "./assets/style.css", "./assets/logo.png", "./assets/favicon.ico"];
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });

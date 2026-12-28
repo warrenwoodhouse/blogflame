@@ -2,21 +2,15 @@
 
 ![BlogFlame logo](https://warrenwoodhouse.github.io/blogflame/assets/logo.png)
 
+
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/latest.zip) to download the latest version of BlogFlame!
 
-If you’ve installed this entire project on your own GitHub repository using the latest version of the main ZIP Folder, you can access the Desktop Client using the `index.html` page located in the `desktop-client` subfolder.
 
 Your Blog. Your Flame. 🔥
 
+
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/) to visit BlogFlame live.
 
-[CLICK HERE](https://github.com/warrenwoodhouse/blogflame) to check out the official repository and its releases.
-
-# Pages
-* [Official Website](https://github.com/warrenwoodhouse/blogflame)
-* [Official Blog](https://warrenwoodhouse.blogspot.com/search/label/blogflame)
-* [Wiki](https://github.com/warrenwoodhouse/blogflame/wiki)
-* [Demo](https://warrenwoodhouse.github.io/blogflame)
 
 # Welcome
 
@@ -33,11 +27,27 @@ You’ll find an automatic homepage, an archive, RSS in its own folder, a pages 
 
 It is now an exclusive blogging platform for GitHub Pages. A lot of GitHub users have wanted something like this for a while. This is a step in the right direction.
 
+
+Repository: https://github.com/warrenwoodhouse/blogflame
+Live home: https://warrenwoodhouse.github.io/blogflame/
+
 ## Follow
 <a href="https://github.com/warrenwoodhouse" target="_blank"><img src="https://img.shields.io/github/followers/warrenwoodhouse?style=for-the-badge&logo=github&label=Follow%20Warren%20Woodhouse&labelColor=ff0000&color=grey&cacheSeconds=3600"></a>
 
 ## Status
 <a href="https://github.com/warrenwoodhouse/blogflame/commits" target="_blank"><img src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/blogflame?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a>
+
+# pages
+* [Homepage](https://warrenwoodhouse.github.io/blogflame/)
+* [About](https://warrenwoodhouse.github.io/blogflame/about.html)
+* [Members](https://warrenwoodhouse.github.io/blogflame/members/)
+* [Warren Woodhouse profile](https://warrenwoodhouse.github.io/blogflame/members/warrenwoodhouse/)
+* [Guestbook](https://warrenwoodhouse.github.io/blogflame/guestbook/)
+* [Liked Posts](https://warrenwoodhouse.github.io/blogflame/likes/)
+* [Blog Updates/Changelog](https://warrenwoodhouse.github.io/blogflame/updates/)
+* [Archive](https://warrenwoodhouse.github.io/blogflame/archive/)
+* [RSS](https://warrenwoodhouse.github.io/blogflame/rss/)
+* [Admin](https://warrenwoodhouse.github.io/blogflame/admin/)
 
 # Information
 ## About
@@ -67,15 +77,15 @@ BlogFlame is for bloggers who already live on GitHub. GitHub already holds your 
 
 ### Themes, your costume, your choice
 - **Six built-in themes:** Ember, Cirralis, Parchment, Ocean, Forest, Mono. Each has a download page under `themes/<slug>/` with preview swatches, description, theme JSON download, theme CSS download.
-- **Theme preview** on the Themes page only, for that page visit only. The live theme is chosen by the blog admin in the background. The footer on every page reads Uses Theme Name Theme, with the theme name linking to its download page at `themes/<theme-slug>/` under the blog root. The repository name carries itself: a repository called blog gives `blog/themes/<theme-slug>/`, this one gives `blogflame/themes/<theme-slug>/`. Example: Uses Warren Woodhouse Theme linking to `themes/warrenwoodhouse/`. Plugins plus widgets are admin controlled too. Visitors cannot change them.
+- **Theme preview** in the admin page plus the BlogFlame Desktop Client only, for that page visit only. Hidden from visitors, admin only. The themes/ address shows an admin notice, with no controls, no listings, noindex for search engines. The live theme is chosen by the blog admin in the background. The footer on every page reads Uses Theme Name Theme, with the theme name linking to its download page at `themes/<theme-slug>/` under the blog root. The repository name carries itself: a repository called blog gives `blog/themes/<theme-slug>/`, this one gives `blogflame/themes/<theme-slug>/`. Example: Uses Warren Woodhouse Theme linking to `themes/warrenwoodhouse/`. Plugins plus widgets are admin controlled too. Visitors cannot change any of them. Honest limit stated plainly: GitHub Pages cannot truly password-protect a page, so the themes/ address carries nothing worth guarding. Each theme download page under `themes/<slug>/` stays reachable through the footer credit link.
 - **Custom variables** in the admin page: colours, fonts, content width, corner radius. Your blog, your shape.
 - **Theme exporter/importer.** Export writes a small JSON file. Import reads it back. Share themes like recipes.
 - **Theme importing from other platforms.** WordPress, Blogger, TypePad, Tumblr, GitHub Pages Themes, Jekyll Themes all convert in the browser: drop in theme files, paste code, preview on a sample card, preview on the whole page, download BlogFlame theme JSON, download converted theme CSS.
 - **Honest limits.** Only visual variables travel: colours, fonts, layout variables. Full template logic cannot run on BlogFlame. PHP, Liquid, Blogger XML widgets, Tumblr blocks, Jekyll layouts stay behind. Manual tweaks may be needed, especially contrast. Respect the original theme licence before sharing a converted theme.
 
 ### Plugins plus widgets
-- **Plugins:** search, tags, reading time, share buttons, snowfall, audio player. Owners set defaults in config. Visitors preview switches on the Plugins page, in their own browser only. One broken plugin never breaks the blog.
-- **Widgets:** Blogger-style sidebar plus footer blocks: about, search, recent posts, archive, tags, RSS subscribe, guestbook, clock. Owners choose areas in config. Bloggers feel at home, with no ads at all by default.
+- **Plugins:** search, tags, reading time, share buttons, snowfall, audio player. Hidden from visitors, admin only. Owners set defaults in config, the admin page, the BlogFlame Desktop Client. The plugins/ address shows an admin notice only. One broken plugin never breaks the blog.
+- **Widgets:** Blogger-style sidebar plus footer blocks: about, search, recent posts, archive, tags, RSS subscribe, guestbook, clock. Hidden from visitors, admin only. Owners choose areas in config, the admin page, the BlogFlame Desktop Client. The widgets/ address shows an admin notice only. Bloggers feel at home, with no ads at all by default.
 
 ### Advertising, only if you choose it
 - **No ads by default.** BlogFlame carries no advertising, no sponsored blocks, no tracking pixels.
@@ -126,16 +136,18 @@ a subfolder, set `pathPrefix` in the admin settings, adjust `siteUrl`.
   internet, rendered from one data list.
 - **Blog Updates/Changelog** at `updates/`, signed, dated, newest first.
 - **Themes.** Six built in: Ember, Cirralis, Parchment, Ocean, Forest,
-  Mono. A switcher in every header. Custom colours in the admin page.
+  Mono. Hidden from visitors, admin only. Preview, selection, custom
+  colours live in the admin page, the BlogFlame Desktop Client.
   Theme export plus import as small JSON files. Themes from
   WordPress, Blogger, TypePad, Tumblr, GitHub Pages, Jekyll convert
   in the browser.
 - **Plugins.** Search, tags, reading time, share buttons, snowfall,
-  audio player. Owners set defaults in config.js. Visitors preview
-  switches on the Plugins page, in their own browser only.
+  audio player. Hidden from visitors, admin only. Owners set defaults
+  in config.js, the admin page, the BlogFlame Desktop Client.
 - **Widgets.** Blogger-style sidebar, footer blocks: about, search,
   recent posts, archive, tags, RSS subscribe, guestbook, clock.
-  Owners choose areas in config.js. Bloggers should feel at home.
+  Hidden from visitors, admin only. Owners choose areas in config.js,
+  the admin page, the BlogFlame Desktop Client.
 - **Optional ad space.** One sidebar widget, off by default, enabled
   only by the owner in config.js or the admin page. See the
   advertising guidance below before switching it on.
@@ -285,14 +297,17 @@ GitHub leaves out. Never put a client secret in this repository.
 
 ## Themes
 
-A theme is CSS variables in `assets/themes.css`. Owners pick a default
-in config.js, in the admin page. Custom colours override variables.
+A theme is CSS variables in `assets/themes.css`. Hidden from visitors,
+admin only. The themes/ address shows an admin notice. Owners pick a
+default in config.js, in the admin page, in the BlogFlame Desktop
+Client. Each theme download page under `themes/<slug>/` stays reachable
+through the footer Uses Theme Name Theme link. Custom colours override variables.
 Export writes `blogflame-theme.json`. Import reads it back. Share themes
 like recipes.
 
 ### Importing themes from other platforms
 
-The Themes page, the admin page both carry the importer. Drop in theme
+The admin page carries the importer. Drop in theme
 files, several together when needed. Paste code instead when that suits.
 
 - **WordPress:** `style.css` header plus rules, `theme.json` palette,
@@ -316,14 +331,33 @@ contrast. Respect the original theme licence before sharing a converted
 theme. The importer runs in the browser; files go nowhere else.
 Sample conversions live in `tests/theme-import.test.js`.
 
-## Plugins
+## Plugins, admin only
+
+Plugins are hidden from visitors. No navigation link, no footer link,
+no listing page. The `plugins/` address shows an admin notice only,
+with no controls, no settings, no data, plus noindex for search
+engines. Real control lives in the admin page plus the BlogFlame
+Desktop Client. Publishing changes needs the admin token route.
+
+Honest limit, stated plainly: GitHub Pages cannot truly
+password-protect a page. Anyone who knows an address can fetch its
+files. BlogFlame therefore keeps nothing worth guarding at
+`plugins/` or `widgets/`. The protection is real where it matters:
+only the repository owner can publish config changes, through a
+session-only GitHub token, never stored in the repository.
 
 A plugin is one object in `assets/plugins.js`: id, name, description,
 init function. The init function receives config, posts, base path.
 Add the object, add its id to `plugins` in config.js. One broken plugin
 never breaks the blog; the core catches errors, carries on.
 
-## Widgets
+## Widgets, admin only
+
+Widgets are hidden from visitors too. No navigation link, no footer
+link, no listing page. The `widgets/` address shows an admin notice
+only, with no controls, no settings, no data, plus noindex for search
+engines. Place widgets in the admin page, the BlogFlame Desktop
+Client. Or config.js directly.
 
 A widget is one object in `assets/widgets.js`: id, name, description,
 area, render function returning HTML, optional init function. Add its
@@ -407,6 +441,10 @@ signpost pointing elsewhere.
 - `desktop-client/` BlogFlame Desktop Client, standalone HTML plus Electron-ready app folder
 
 ## Changelog
+
+- 28 December 2026 at 1:21 pm: Themes page hidden from visitors, admin only. Removed from the public page list in the header, the footer, the README pages list. The themes/ address now shows an admin notice only, with no controls, no listings, noindex for search engines. Theme preview, selection, importing live in the admin page plus the BlogFlame Desktop Client. Each theme download page under `themes/<slug>/` stays reachable through the footer Uses Theme Name Theme link. Honest limit stated plainly: GitHub Pages cannot truly password-protect a page, so the themes/ address carries nothing worth guarding. Publishing changes still needs the admin token route. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: visitors read the blog, the admin dresses the blog.
+
+- 28 December 2026 at 1:20 pm: Plugins plus widgets pages hidden from visitors, admin only. Removed from public navigation. The plugins/ plus widgets/ addresses now show an admin notice only, with no controls, no listings, noindex for search engines. Real control lives in the admin page plus the BlogFlame Desktop Client. Honest limit stated plainly: GitHub Pages cannot truly password-protect a page, so those addresses carry nothing worth guarding. Publishing changes still needs the admin token route. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: visitors read the blog, the admin runs the blog.
 
 - 28 December 2026 at 11:49 am: Footer now reads Uses Theme Name Theme, theme name linking to `themes/<theme-slug>/` under the blog root, repository name carrying itself. Theme download pages added for Ember, Cirralis, Parchment, Ocean, Forest, Mono under `themes/<slug>/`, with preview swatches, description, JSON download, CSS download. Config gained `themeSlug` plus optional `themeDownload` override. Desktop client plus admin gained matching theme fields. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: credit where credit lives, one click from the footer.
 
