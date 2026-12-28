@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Members - Blogflame</title>
-<meta name="description" content="Blogflame member profiles.">
-<link rel="alternate" type="application/rss+xml" title="Blogflame - RSS" href="https://warrenwoodhouse.github.io/blogflame/rss/index.xml">
+<title>Members - BlogFlame</title>
+<meta name="description" content="BlogFlame member profiles.">
+<link rel="alternate" type="application/rss+xml" title="BlogFlame - RSS" href="https://warrenwoodhouse.github.io/blogflame/rss/index.xml">
 <link rel="icon" href="../assets/favicon.ico">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="../assets/themes.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<header class="site"><div class="header-inner"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="Blogflame"></a><nav class="pages" aria-label="Pages"><a href="../index.html">Home</a><a href="../archive/">Archive</a><a href="../rss/">RSS</a></nav></div></header>
+<header class="site"><div class="header-inner"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="BlogFlame"></a><nav class="pages" aria-label="Pages"><a href="../index.html">Home</a><a href="../archive/">Archive</a><a href="../rss/">RSS</a></nav></div></header>
 <main>
 
 <p class="kicker">Members</p>
 <h1>People behind the posts</h1>
 <p class="lede">Every member gets a profile page under <code>members/</code>. Profiles list the member bio, avatar, links, posts written by that member. Post bylines link straight here.</p>
 <div data-blogflame-members>
-<div class="cards member-grid"><article class="card member-card"><img class="member-avatar" src="https://github.com/warrenwoodhouse.png" alt="Avatar for Warren Woodhouse" loading="lazy"><h2><a href="../members/warrenwoodhouse/">Warren Woodhouse</a></h2><p class="meta">@warrenwoodhouse · GitHub: warrenwoodhouse</p><p>Creator of Blogflame. Blogger, builder of small useful things, believer in static files plus honest limits.</p><p class="meta">3 posts on this blog</p><p><a class="button" href="../members/warrenwoodhouse/">View profile</a></p></article></div>
+<div class="cards member-grid"><article class="card member-card"><img class="member-avatar" src="https://github.com/warrenwoodhouse.png" alt="Avatar for Warren Woodhouse" loading="lazy"><h2><a href="../members/warrenwoodhouse/">Warren Woodhouse</a></h2><p class="meta">@warrenwoodhouse · GitHub: warrenwoodhouse</p><p>Creator of BlogFlame. Blogger, builder of small useful things, believer in static files plus honest limits.</p><p class="meta">3 posts on this blog</p><p><a class="button" href="../members/warrenwoodhouse/">View profile</a></p></article></div>
 </div>
 
 <h2>Join with GitHub</h2>
@@ -27,7 +27,7 @@
 <p><strong>The honest part first.</strong> GitHub Pages serves static files only. It cannot create files on a server. It cannot keep an OAuth client secret either, so the classic OAuth web login flow needs a tiny proxy somewhere.</p>
 <p>This page reads your public GitHub profile through <code>https://api.github.com/users/&lt;username&gt;</code>. That public lookup needs no login. It fills a profile preview in your browser. Publishing then takes one of two routes.</p>
 <ul>
-<li><strong>Admin token route.</strong> The blog owner signs in on the admin page with a fine-grained token. Blogflame publishes the profile page plus the updated members data through the GitHub Contents API.</li>
+<li><strong>Admin token route.</strong> The blog owner signs in on the admin page with a fine-grained token. BlogFlame publishes the profile page plus the updated members data through the GitHub Contents API.</li>
 <li><strong>Manual upload.</strong> Download the profile ZIP below. Upload it keeping paths. Paste the members data entry into <code>assets/members.js</code>.</li>
 </ul>
 <p>Self-hosting works the same way. Edit the member list in <code>assets/members.js</code> by hand. Use the member editor on the admin page instead when that suits better. Never put a token, never put a client secret, inside the repository.</p>
