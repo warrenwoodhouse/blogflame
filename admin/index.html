@@ -135,7 +135,12 @@
 <label class="field"><span>Product showcase, optional. One product per line: name | price text | image address | external product address</span><textarea id="set-store-products" placeholder="Warm mug | £12 | https://example.com/mug.png | https://your-store.example/mug"></textarea></label>
 
 <h2>Plugins, admin controlled</h2>
+<p>Hidden from visitors. The plugins/ address shows an admin notice only. Control lives here, plus in the BlogFlame Desktop Client.</p>
 <div id="set-plugins"></div>
+
+<h2>Widgets, admin controlled</h2>
+<p>Hidden from visitors. The widgets/ address shows an admin notice only. Place each widget in the sidebar, the footer. Or switch it off. Control lives here, plus in the BlogFlame Desktop Client.</p>
+<div id="set-widgets"></div>
 
 <h2>Theme</h2>
 <label class="field"><span>Default theme</span><select id="set-theme">
@@ -157,6 +162,8 @@
 <button type="button" class="button ghost" id="theme-export">Export theme</button>
 <label class="button ghost">Import theme <input type="file" id="theme-import" accept="application/json" hidden></label>
 </div>
+<p>Preview a built-in theme here. Preview lasts for this page visit only. The live theme changes when settings are saved, published.</p>
+<section class="theme-grid" data-blogflame-theme-list></section>
 <section data-theme-importer></section>
 </main>
 <footer></footer>
