@@ -1,4 +1,4 @@
-/* Blogflame themes. Each theme is a set of CSS variables.
+/* BlogFlame themes. Each theme is a set of CSS variables.
    A custom theme is the same variables with your own values. */
 :root, [data-theme="ember"]{
   --bg:#140b06; --bg2:#2a1408; --panel:#201108; --text:#f7ead9; --muted:#d8bfa5;

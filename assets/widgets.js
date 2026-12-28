@@ -1,4 +1,4 @@
-/* Blogflame widgets. Familiar Blogger-style blocks for the sidebar
+/* BlogFlame widgets. Familiar Blogger-style blocks for the sidebar
    plus footer. A widget is one object: id, name, description,
    area ("sidebar" or "footer"), render(context) returning HTML.
    Owners choose widgets in config.js. No ads by default. An

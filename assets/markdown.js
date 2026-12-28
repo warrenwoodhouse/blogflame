@@ -1,4 +1,4 @@
-/* Tiny Markdown renderer for the Blogflame editor preview.
+/* Tiny Markdown renderer for the BlogFlame editor preview.
    Supports headings, bold, italic, links, images, lists, quotes, code. */
 window.BlogflameMarkdown = (function () {
   function esc(s) {

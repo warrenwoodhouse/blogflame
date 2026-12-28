@@ -1,4 +1,4 @@
-/* Blogflame GitHub publishing.
+/* BlogFlame GitHub publishing.
    Honest static-site rules:
    - GitHub Pages serves files only. It cannot keep a client secret.
    - A classic OAuth web flow needs a secret, so it needs a tiny proxy.
@@ -61,7 +61,7 @@ window.BlogflameGitHub = (function () {
   function publishPost(token, gh, post, postHtml, dataEntry, rssXml) {
     var prefix = gh.pathPrefix ? gh.pathPrefix.replace(/\/?$/, "/") : "";
     var steps = [
-      putFile(token, gh.owner, gh.repo, gh.branch, prefix + "posts/" + post.slug + ".html", postHtml, "Blogflame: publish " + post.title)
+      putFile(token, gh.owner, gh.repo, gh.branch, prefix + "posts/" + post.slug + ".html", postHtml, "BlogFlame: publish " + post.title)
     ];
     return steps[0].then(function () {
       return getFile(token, gh.owner, gh.repo, gh.branch, prefix + "assets/data.js");
@@ -71,11 +71,11 @@ window.BlogflameGitHub = (function () {
       if (text.indexOf('slug: "' + post.slug + '"') === -1) {
         text = text.replace("window.BLOGFLAME_POSTS = [", "window.BLOGFLAME_POSTS = [\n  " + dataEntry + ",");
       }
-      return putFile(token, gh.owner, gh.repo, gh.branch, prefix + "assets/data.js", text, "Blogflame: list " + post.title);
+      return putFile(token, gh.owner, gh.repo, gh.branch, prefix + "assets/data.js", text, "BlogFlame: list " + post.title);
     }).then(function () {
-      return putFile(token, gh.owner, gh.repo, gh.branch, prefix + "rss/index.xml", rssXml, "Blogflame: refresh RSS");
+      return putFile(token, gh.owner, gh.repo, gh.branch, prefix + "rss/index.xml", rssXml, "BlogFlame: refresh RSS");
     }).then(function () {
-      return putFile(token, gh.owner, gh.repo, gh.branch, prefix + "feed.xml", rssXml, "Blogflame: refresh feed.xml");
+      return putFile(token, gh.owner, gh.repo, gh.branch, prefix + "feed.xml", rssXml, "BlogFlame: refresh feed.xml");
     });
   }
   /* OAuth device flow attempt. Needs a registered OAuth app client id.

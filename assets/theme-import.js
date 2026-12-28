@@ -1,9 +1,9 @@
-/* Blogflame theme importer.
+/* BlogFlame theme importer.
    Converts visual theme variables from WordPress, Blogger, TypePad,
-   Tumblr, GitHub Pages themes, Jekyll themes into Blogflame theme
+   Tumblr, GitHub Pages themes, Jekyll themes into BlogFlame theme
    JSON. Colours, fonts, layout variables travel. Template logic
    stays behind, honestly: PHP, Liquid, Blogger XML widgets, Tumblr
-   blocks cannot run on Blogflame. Respect the original theme licence
+   blocks cannot run on BlogFlame. Respect the original theme licence
    before sharing a converted theme. */
 (function (root) {
   "use strict";
@@ -338,7 +338,7 @@
     if (!buttonBg) buttonBg = accent;
     if (!buttonText) buttonText = contrast(buttonBg, "#ffffff") >= contrast(buttonBg, "#14100c") ? "#ffffff" : "#14100c";
     if (contrast(text, bg) < 3) warnings.push("Text against background looks low contrast in the source. Check readability after preview, then tweak custom colours in admin.");
-    if (!font) notes.push("No font stack was found, so the Blogflame serif stays.");
+    if (!font) notes.push("No font stack was found, so the BlogFlame serif stays.");
 
     var custom = {
       "--bg": bg,
@@ -394,7 +394,7 @@
     var lines = Object.keys(theme.custom).map(function (k) {
       return "  " + k + ": " + theme.custom[k] + ";";
     });
-    return "/* " + theme.label + ", converted for Blogflame from " +
+    return "/* " + theme.label + ", converted for BlogFlame from " +
       theme.importedFrom.platformLabel + ".\n" +
       "   Visual variables only. Template logic was not imported.\n" +
       "   Respect the original theme licence" +
@@ -424,7 +424,7 @@
       })).join("");
     host.innerHTML =
       "<h2>Import a theme from elsewhere</h2>" +
-      '<div class="notice"><p><strong>Honest conversion.</strong> Blogflame reads colours, fonts, layout variables from WordPress <code>style.css</code> or <code>theme.json</code>, Blogger XML, TypePad CSS, Tumblr theme HTML, GitHub Pages theme CSS, Jekyll <code>_config.yml</code> plus Sass. Full template logic cannot run here: PHP, Liquid, Blogger widgets, Tumblr blocks stay behind. Manual tweaks may be needed. Respect the original theme licence.</p></div>' +
+      '<div class="notice"><p><strong>Honest conversion.</strong> BlogFlame reads colours, fonts, layout variables from WordPress <code>style.css</code> or <code>theme.json</code>, Blogger XML, TypePad CSS, Tumblr theme HTML, GitHub Pages theme CSS, Jekyll <code>_config.yml</code> plus Sass. Full template logic cannot run here: PHP, Liquid, Blogger widgets, Tumblr blocks stay behind. Manual tweaks may be needed. Respect the original theme licence.</p></div>' +
       '<label class="field"><span>Source platform</span><select data-ti-platform>' + options + "</select></label>" +
       '<label class="field"><span>Theme files, one or several together</span><input type="file" data-ti-files multiple accept=".css,.scss,.json,.xml,.html,.htm,.yml,.yaml,.txt,text/*"></label>' +
       '<label class="field"><span>Or paste theme code here</span><textarea data-ti-paste placeholder="Paste style.css, theme.json, Blogger XML, Tumblr HTML, Jekyll Sass, TypePad CSS."></textarea></label>' +
@@ -433,7 +433,7 @@
       '<div data-ti-preview></div>' +
       '<div class="row">' +
       '<button type="button" class="button ghost" data-ti-apply disabled>Preview on this page</button>' +
-      '<button type="button" class="button ghost" data-ti-json disabled>Download Blogflame theme JSON</button>' +
+      '<button type="button" class="button ghost" data-ti-json disabled>Download BlogFlame theme JSON</button>' +
       '<button type="button" class="button ghost" data-ti-css disabled>Download converted theme CSS</button>' +
       '<button type="button" class="button ghost" data-ti-copy disabled>Copy theme JSON</button>' +
       "</div>" +
@@ -489,8 +489,7 @@
     });
     host.querySelector("[data-ti-apply]").addEventListener("click", function () {
       if (!current) return;
-      if (root.Blogflame && root.Blogflame.applyTheme) root.Blogflame.applyTheme("ember", current.custom);
-      try { localStorage.setItem("blogflame-theme", JSON.stringify({ name: "ember", custom: current.custom })); } catch (e) {}
+      if (root.BlogFlame && root.BlogFlame.applyTheme) root.BlogFlame.applyTheme("ember", current.custom);
       setStatus("Previewing " + current.label + " on this page. Save through admin settings for every visitor.");
     });
     host.querySelector("[data-ti-json]").addEventListener("click", function () {
@@ -521,6 +520,6 @@
 
   var api = { convert: convert, detectPlatform: detectPlatform, parseColour: parseColour,
     toJson: toJson, toCss: toCss, platforms: PLATFORMS };
-  root.BlogflameThemeImport = api;
+  root.BlogFlameThemeImport = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

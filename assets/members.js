@@ -1,4 +1,4 @@
-/* Blogflame member profiles.
+/* BlogFlame member profiles.
    Self-hosting note: edit the member list between the two data
    markers below. Each member needs a username, a display name, a
    GitHub username, a short bio, an avatar address, links. The
@@ -11,13 +11,13 @@ window.BLOGFLAME_MEMBERS = [
     "username": "warrenwoodhouse",
     "name": "Warren Woodhouse",
     "githubUsername": "warrenwoodhouse",
-    "bio": "Creator of Blogflame. Blogger, builder of small useful things, believer in static files plus honest limits.",
+    "bio": "Creator of BlogFlame. Blogger, builder of small useful things, believer in static files plus honest limits.",
     "avatar": "https://github.com/warrenwoodhouse.png",
     "location": "",
     "joined": "2026-12-28",
     "links": [
       { "label": "GitHub", "url": "https://github.com/warrenwoodhouse" },
-      { "label": "Blogflame", "url": "https://warrenwoodhouse.github.io/blogflame/" },
+      { "label": "BlogFlame", "url": "https://warrenwoodhouse.github.io/blogflame/" },
       { "label": "YouTube", "url": "https://youtube.com/user/warrenwoodhouse" }
     ]
   }
@@ -144,7 +144,7 @@ window.BlogflameMembers = (function () {
   }
   function profilePageHtml(member) {
     member = normaliseMember(member);
-    var blogTitle = config.title || "Blogflame";
+    var blogTitle = config.title || "BlogFlame";
     var siteUrl = config.siteUrl || "";
     return "<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n" +
       "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
@@ -155,7 +155,7 @@ window.BlogflameMembers = (function () {
       "<link rel=\"manifest\" href=\"../../manifest.webmanifest\">\n" +
       "<link rel=\"stylesheet\" href=\"../../assets/themes.css\">\n" +
       "<link rel=\"stylesheet\" href=\"../../assets/style.css\">\n</head>\n<body>\n" +
-      "<header class=\"site\"><div class=\"header-inner\"><a class=\"brand\" href=\"../../index.html\"><img src=\"../../assets/logo.png\" alt=\"Blogflame\"></a><nav class=\"pages\" aria-label=\"Pages\"><a href=\"../../index.html\">Home</a></nav></div></header>\n<main>\n" +
+      "<header class=\"site\"><div class=\"header-inner\"><a class=\"brand\" href=\"../../index.html\"><img src=\"../../assets/logo.png\" alt=\"BlogFlame\"></a><nav class=\"pages\" aria-label=\"Pages\"><a href=\"../../index.html\">Home</a></nav></div></header>\n<main>\n" +
       "<div data-blogflame-member-profile=\"" + esc(member.username) + "\">\n" +
       profileHtml(member, "../../") + "\n</div>\n" +
       "<p><a href=\"../\">All members</a></p>\n</main>\n<footer></footer>\n" +

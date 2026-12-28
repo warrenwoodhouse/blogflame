@@ -1,4 +1,4 @@
-/* Blogflame admin: settings, post editor, file generation,
+/* BlogFlame admin: settings, post editor, file generation,
    ZIP export, theme export plus import, GitHub publishing. */
 (function () {
   var config = window.BLOGFLAME_CONFIG || {};
@@ -17,6 +17,9 @@
   $("set-description").value = config.description || "";
   $("set-siteurl").value = config.siteUrl || "";
   $("set-theme").value = config.theme || "ember";
+  $("set-theme-name").value = config.themeName || "";
+  $("set-theme-slug").value = config.themeSlug || config.theme || "";
+  $("set-theme-download").value = config.themeDownload || "";
   $("set-disqus").value = config.disqusShortname || "";
   var ads = config.ads || {};
   $("set-ads-enabled").checked = !!ads.enabled;
@@ -62,6 +65,11 @@
       description: $("set-description").value.trim(),
       siteUrl: $("set-siteurl").value.trim(),
       theme: $("set-theme").value,
+      themeName: $("set-theme-name").value.trim() || $("set-theme").value.replace(/^./, function (c) { return c.toUpperCase(); }),
+      themeSlug: slugify($("set-theme-slug").value.trim() || $("set-theme").value),
+      themeDownload: $("set-theme-download").value.trim(),
+      themeAuthor: config.themeAuthor || "BlogFlame",
+      themeSource: config.themeSource || "",
       customCss: readCustomCss(),
       disqusShortname: $("set-disqus").value.trim(),
       github: {
@@ -96,7 +104,7 @@
     };
   }
   function configFileText() {
-    return "/* Blogflame settings. Edit this one file to make the blog yours.\n" +
+    return "/* BlogFlame settings. Edit this one file to make the blog yours.\n" +
       "   Nothing secret belongs here. Never put a token in this file. */\n" +
       "window.BLOGFLAME_CONFIG = " + JSON.stringify(readSettings(), null, 2) + ";\n";
   }
@@ -179,7 +187,7 @@
       "<link rel=\"icon\" href=\"../assets/favicon.ico\">\n" +
       "<link rel=\"stylesheet\" href=\"../assets/themes.css\">\n" +
       "<link rel=\"stylesheet\" href=\"../assets/style.css\">\n</head>\n<body>\n" +
-      "<header class=\"site\"><div class=\"header-inner\"><a class=\"brand\" href=\"../index.html\"><img src=\"../assets/logo.png\" alt=\"Blogflame\"></a><nav class=\"pages\" aria-label=\"Pages\"><a href=\"../index.html\">Home</a></nav></div></header>\n<main>\n<article>\n" +
+      "<header class=\"site\"><div class=\"header-inner\"><a class=\"brand\" href=\"../index.html\"><img src=\"../assets/logo.png\" alt=\"BlogFlame\"></a><nav class=\"pages\" aria-label=\"Pages\"><a href=\"../index.html\">Home</a></nav></div></header>\n<main>\n<article>\n" +
       "<p class=\"meta\" data-blogflame-byline data-author=\"" + esc(post.author) + "\" data-date=\"" + esc(post.date) + "\" data-time=\"" + esc(post.time) + "\">" +
       (window.BlogflameMembers ? window.BlogflameMembers.bylineHtml(post, "../") : esc(post.date)) + "</p>\n<h1>" + esc(post.title) + "</h1>\n" + body + "\n" +
       "<div data-blogflame-share></div>\n<div data-blogflame-comments=\"" + esc(post.slug) + "\"></div>\n" +
@@ -292,7 +300,7 @@
     var prefix = settings.github.pathPrefix ? settings.github.pathPrefix.replace(/\/?$/, "/") : "";
     status("Saving settings to the repository...");
     window.BlogflameGitHub.putFile(t, settings.github.owner, settings.github.repo, settings.github.branch,
-      prefix + "assets/config.js", configFileText(), "Blogflame: update settings")
+      prefix + "assets/config.js", configFileText(), "BlogFlame: update settings")
       .then(function () { status("Settings saved into assets/config.js in the repository."); })
       .catch(function (err) { status("Saving stopped: " + err.message); });
   });
@@ -431,10 +439,10 @@
       window.BlogflameMembers.buildMembersFile(memberList).then(function (text) {
         return window.BlogflameGitHub.putFile(t, settings.github.owner, settings.github.repo, settings.github.branch,
           prefix + "members/" + member.username + "/index.html",
-          window.BlogflameMembers.profilePageHtml(member), "Blogflame: member profile " + member.username)
+          window.BlogflameMembers.profilePageHtml(member), "BlogFlame: member profile " + member.username)
           .then(function () {
             return window.BlogflameGitHub.putFile(t, settings.github.owner, settings.github.repo, settings.github.branch,
-              prefix + "assets/members.js", text, "Blogflame: update members");
+              prefix + "assets/members.js", text, "BlogFlame: update members");
           });
       }).then(function () {
         status("Member published. GitHub Pages will rebuild shortly. Profile page plus members data both committed.");

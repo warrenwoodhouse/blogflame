@@ -1,4 +1,4 @@
-/* Blogflame core. Navigation, homepage, archive, likes, updates,
+/* BlogFlame core. Navigation, homepage, archive, likes, updates,
    themes, comments, plugins. Everything renders from config.js
    plus data.js, so one new entry updates every listing by itself. */
 (function () {
@@ -26,12 +26,11 @@
     });
     if (custom) Object.keys(custom).forEach(function (k) { root.setProperty(k, custom[k]); });
   }
-  var savedTheme = null;
-  try { savedTheme = JSON.parse(localStorage.getItem("blogflame-theme") || "null"); } catch (e) { savedTheme = null; }
-  if (savedTheme && savedTheme.name) applyTheme(savedTheme.name, savedTheme.custom);
-  else applyTheme(config.theme || "ember", config.customCss || {});
+  /* Theme is chosen by the admin in config. Visitors cannot change it.
+     Preview lives on the Themes page only, for that page visit only. */
+  applyTheme(config.theme || "ember", config.customCss || {});
 
-  /* Header: sticky bar, brand, pages navigation, theme switcher */
+  /* Header: sticky bar, brand, pages navigation */
   function buildHeader() {
     var header = document.querySelector("header.site");
     if (!header) {
@@ -48,20 +47,11 @@
       var current = here.endsWith("/" + p.path) || (p.path === "index.html" && (here.endsWith("/") || here.endsWith("/index.html")));
       return '<a href="' + esc(href) + '"' + (current ? ' aria-current="page"' : "") + ">" + esc(p.title) + "</a>";
     }).join("");
-    var options = THEMES.map(function (t) {
-      var sel = (savedTheme && savedTheme.name === t) || (!savedTheme && config.theme === t) ? " selected" : "";
-      return '<option value="' + t + '"' + sel + ">" + t.charAt(0).toUpperCase() + t.slice(1) + "</option>";
-    }).join("");
     header.innerHTML =
       '<div class="header-inner">' +
-      '<a class="brand" href="' + esc(base + "index.html") + '"><img src="' + esc(base + "assets/logo.png") + '" alt="' + esc(config.title || "Blogflame") + '"></a>' +
+      '<a class="brand" href="' + esc(base + "index.html") + '"><img src="' + esc(base + "assets/logo.png") + '" alt="' + esc(config.title || "BlogFlame") + '"></a>' +
       '<nav class="pages" aria-label="Pages">' + nav + "</nav>" +
-      '<label class="theme-switch">Theme <select data-theme-switch aria-label="Theme">' + options + "</select></label>" +
       "</div>";
-    header.querySelector("[data-theme-switch]").addEventListener("change", function () {
-      applyTheme(this.value, {});
-      try { localStorage.setItem("blogflame-theme", JSON.stringify({ name: this.value, custom: {} })); } catch (e) {}
-    });
   }
 
   function card(p) {
@@ -77,7 +67,7 @@
     var host = document.querySelector("[data-blogflame-posts]");
     if (host) host.innerHTML = posts.map(card).join("");
     var title = document.querySelector("[data-blog-title]");
-    if (title) title.textContent = config.title || "Blogflame";
+    if (title) title.textContent = config.title || "BlogFlame";
     var tagline = document.querySelector("[data-blog-tagline]");
     if (tagline) tagline.textContent = config.tagline || "";
   }
@@ -143,18 +133,37 @@
     var host = document.querySelector("[data-blogflame-updates]");
     if (!host) return;
     var updates = (window.BLOGFLAME_UPDATES || []).slice().sort(function (a, b) {
-      return String(b.date).localeCompare(String(a.date));
+      return String(b.sort || b.date).localeCompare(String(a.sort || a.date));
     });
     host.innerHTML = updates.map(function (u) {
-      return '<article class="card" style="margin-bottom:20px"><p class="meta">' + esc(prettyDate(u.date)) + "</p><h2>" + esc(u.title) + "</h2><p>" + esc(u.body) + "</p></article>";
+      var when = u.display || (prettyDate(u.date) + (u.time ? " at " + u.time : ""));
+      return '<article class="card" style="margin-bottom:20px"><p class="meta">' + esc(when) + "</p><h2>" + esc(u.title) + "</h2><p>" + esc(u.body) + "</p></article>";
     }).join("");
+  }
+
+  function themeSlug() {
+    var slug = String(config.themeSlug || config.theme || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (!slug && config.themeName) slug = String(config.themeName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return slug || "ember";
+  }
+  function themeDownloadHref() {
+    var override = String(config.themeDownload || "").trim();
+    if (override) return /^(https?:)?\/\//.test(override) || override.charAt(0) === "/" ? override : base + override.replace(/^\/+/, "");
+    /* Relative to the blog root, so the repository name carries itself:
+       a blog repository gives blog/themes/<slug>/ with no hard coding. */
+    return base + "themes/" + encodeURIComponent(themeSlug()) + "/";
+  }
+  function themeFooterLine() {
+    var name = config.themeName || (config.theme || "ember").replace(/^./, function (c) { return c.toUpperCase(); });
+    return "<p>Uses <a href=\"" + esc(themeDownloadHref()) + "\">" + esc(name) + "</a> Theme.</p>";
   }
 
   function renderFooter() {
     var footer = document.querySelector("footer");
     if (!footer) return;
     footer.innerHTML =
-      "<p>" + esc(config.title || "Blogflame") + " by " + esc(config.author || "") + ". Powered by Blogflame, a blogging platform for GitHub Pages.</p>" +
+      "<p>" + esc(config.title || "BlogFlame") + " by " + esc(config.author || "") + ". Powered by BlogFlame, a blogging platform for GitHub Pages.</p>" +
+      themeFooterLine() +
       '<p><a href="' + esc(base + "members/") + '">Members</a> \u00b7 <a href="' + esc(base + "rss/") + '">RSS</a> · <a href="' + esc(base + "archive/") + '">Archive</a> · <a href="' + esc(base + "admin/") + '">Admin</a></p>';
   }
 
@@ -190,12 +199,7 @@
   }
 
   /* Plugins */
-  function pluginEnabled(id) {
-    var preview = null;
-    try { preview = JSON.parse(localStorage.getItem("blogflame-plugins-preview") || "null"); } catch (e) { preview = null; }
-    if (preview && Object.prototype.hasOwnProperty.call(preview, id)) return !!preview[id];
-    return !!(config.plugins && config.plugins[id]);
-  }
+  function pluginEnabled(id) { return !!(config.plugins && config.plugins[id]); }
   function runPlugins() {
     var ctx = { config: config, posts: posts, base: base };
     (window.BLOGFLAME_PLUGINS || []).forEach(function (plugin) {
@@ -210,19 +214,9 @@
     host.innerHTML = (window.BLOGFLAME_PLUGINS || []).map(function (p) {
       var on = pluginEnabled(p.id);
       return '<article class="card"><h2>' + esc(p.name) + "</h2><p>" + esc(p.description) + "</p>" +
-        '<p class="meta">Default for visitors: ' + (config.plugins && config.plugins[p.id] ? "on" : "off") + "</p>" +
-        '<button type="button" class="button' + (on ? "" : " ghost") + '" data-plugin-toggle="' + esc(p.id) + '">' + (on ? "On in this browser" : "Off in this browser") + "</button></article>";
+        '<p class="meta">Admin setting: ' + (config.plugins && config.plugins[p.id] ? "on" : "off") + "</p>" +
+        '<p class="meta">Status set by the blog admin: ' + (on ? "active" : "inactive") + "</p></article>";
     }).join("");
-    host.querySelectorAll("[data-plugin-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-plugin-toggle");
-        var preview = {};
-        try { preview = JSON.parse(localStorage.getItem("blogflame-plugins-preview") || "{}"); } catch (e) { preview = {}; }
-        preview[id] = !pluginEnabled(id);
-        try { localStorage.setItem("blogflame-plugins-preview", JSON.stringify(preview)); } catch (e) {}
-        location.reload();
-      });
-    });
   }
 
   function renderThemeList() {
@@ -238,15 +232,12 @@
     };
     host.innerHTML = THEMES.map(function (t) {
       return '<article class="card"><div class="swatch" style="background:' + swatches[t] + '"></div><h2>' +
-        t.charAt(0).toUpperCase() + t.slice(1) + '</h2><button type="button" class="button" data-theme-pick="' + t + '">Use this theme</button></article>';
+        t.charAt(0).toUpperCase() + t.slice(1) + '</h2><p><button type="button" class="button" data-theme-pick="' + t + '">Preview this theme</button> <a class="button ghost" href="' + esc(base + "themes/" + t + "/") + '">Download page</a></p></article>';
     }).join("");
     host.querySelectorAll("[data-theme-pick]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var name = btn.getAttribute("data-theme-pick");
-        applyTheme(name, {});
-        try { localStorage.setItem("blogflame-theme", JSON.stringify({ name: name, custom: {} })); } catch (e) {}
-        var sel = document.querySelector("[data-theme-switch]");
-        if (sel) sel.value = name;
+        applyTheme(name, {}); /* preview only, this page visit only */
       });
     });
   }
@@ -324,5 +315,5 @@
     navigator.serviceWorker.register(base + "serviceworker.js").catch(function () {});
   }
 
-  window.Blogflame = { config: config, posts: posts, base: base, applyTheme: applyTheme, themes: THEMES, prettyDate: prettyDate, escape: esc };
+  window.Blogflame = { config: config, posts: posts, base: base, applyTheme: applyTheme, themes: THEMES, themeSlug: themeSlug, themeDownloadHref: themeDownloadHref, prettyDate: prettyDate, escape: esc };
 })();
