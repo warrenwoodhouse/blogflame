@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Theme - BlogFlame</title>
+<meta name="description" content="Download the Ember theme for BlogFlame.">
+<link rel="alternate" type="application/rss+xml" title="BlogFlame - RSS" href="../../rss/index.xml">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/themes.css">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="header-inner"><a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="BlogFlame"></a><nav class="pages" aria-label="Pages"><a href="../../index.html">Home</a><a href="../">Themes</a><a href="../../archive/">Archive</a><a href="../../rss/">RSS</a></nav></div></header>
+<main>
+<p class="kicker">Theme download</p>
+<h1>Ember Theme</h1>
+<p class="lede">Warm firelight for a blog that glows after dark. Deep brown ground, orange accent, gold highlights, Georgia serif reading.</p>
+<p>By BlogFlame. Built in, free to use on your BlogFlame blog. The footer link lands here because this page lives at <code>themes/ember/</code> under the blog root, whatever the repository is called.</p>
+<section class="card"><h2>Preview swatches</h2><p><span class="swatch" title="--bg: #140b06" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#140b06;border:1px solid var(--line)"></span><span class="swatch" title="--bg2: #2a1408" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#2a1408;border:1px solid var(--line)"></span><span class="swatch" title="--panel: #201108" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#201108;border:1px solid var(--line)"></span><span class="swatch" title="--text: #f7ead9" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#f7ead9;border:1px solid var(--line)"></span><span class="swatch" title="--muted: #d8bfa5" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#d8bfa5;border:1px solid var(--line)"></span><span class="swatch" title="--accent: #ff8c42" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#ff8c42;border:1px solid var(--line)"></span><span class="swatch" title="--accent2: #ffc857" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#ffc857;border:1px solid var(--line)"></span><span class="swatch" title="--button: #ff8c42" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#ff8c42;border:1px solid var(--line)"></span><span class="swatch" title="--button-text: #241005" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#241005;border:1px solid var(--line)"></span></p>
+<p><button type="button" class="button" id="preview">Preview Ember on this page</button></p>
+<p class="meta">Preview lasts for this page visit only. The live theme stays an admin setting.</p></section>
+<section class="card"><h2>Download</h2>
+<p><button type="button" class="button" id="dl-json">Download theme JSON</button> <button type="button" class="button ghost" id="dl-css">Download theme CSS</button></p>
+<p>JSON imports through the admin theme importer. CSS pastes into <code>assets/themes.css</code>. To make it live, the admin sets <code>theme</code>, <code>themeName</code>, <code>themeSlug</code> in <code>assets/config.js</code>. Picking it in the desktop client.</p></section>
+<section class="card"><h2>Variables</h2><table><tr><td><code>--bg</code></td><td><code>#140b06</code></td></tr><tr><td><code>--bg2</code></td><td><code>#2a1408</code></td></tr><tr><td><code>--panel</code></td><td><code>#201108</code></td></tr><tr><td><code>--text</code></td><td><code>#f7ead9</code></td></tr><tr><td><code>--muted</code></td><td><code>#d8bfa5</code></td></tr><tr><td><code>--accent</code></td><td><code>#ff8c42</code></td></tr><tr><td><code>--accent2</code></td><td><code>#ffc857</code></td></tr><tr><td><code>--line</code></td><td><code>rgba(255,140,66,.35)</code></td></tr><tr><td><code>--button</code></td><td><code>#ff8c42</code></td></tr><tr><td><code>--button-text</code></td><td><code>#241005</code></td></tr><tr><td><code>--font</code></td><td><code>Georgia,'Times New Roman',serif</code></td></tr><tr><td><code>--content-width</code></td><td><code>920px</code></td></tr><tr><td><code>--radius</code></td><td><code>20px</code></td></tr></table></section>
+<p><a href="../">All themes</a></p>
+</main>
+<footer></footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/data.js"></script>
+<script src="../../assets/plugins.js"></script>
+<script src="../../assets/widgets.js"></script>
+<script src="../../assets/members.js"></script>
+<script src="../../assets/blogflame.js"></script>
+<script>
+var THEME_JSON = {
+  "name": "ember",
+  "label": "Ember",
+  "slug": "ember",
+  "author": "BlogFlame",
+  "custom": {
+    "--bg": "#140b06",
+    "--bg2": "#2a1408",
+    "--panel": "#201108",
+    "--text": "#f7ead9",
+    "--muted": "#d8bfa5",
+    "--accent": "#ff8c42",
+    "--accent2": "#ffc857",
+    "--line": "rgba(255,140,66,.35)",
+    "--button": "#ff8c42",
+    "--button-text": "#241005",
+    "--font": "Georgia,'Times New Roman',serif",
+    "--content-width": "920px",
+    "--radius": "20px"
+  }
+};
+var THEME_CSS = "/* Ember theme for BlogFlame. Paste into assets/themes.css. Set these variables as customCss in config.js. */\n[data-theme=\"ember\"]{\n  --bg:#140b06;\n  --bg2:#2a1408;\n  --panel:#201108;\n  --text:#f7ead9;\n  --muted:#d8bfa5;\n  --accent:#ff8c42;\n  --accent2:#ffc857;\n  --line:rgba(255,140,66,.35);\n  --button:#ff8c42;\n  --button-text:#241005;\n  --font:Georgia,'Times New Roman',serif;\n  --content-width:920px;\n  --radius:20px;\n}\n";
+function save(name, text, type) { var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); }
+document.getElementById("preview").addEventListener("click", function(){ document.documentElement.setAttribute("data-theme","ember"); });
+document.getElementById("dl-json").addEventListener("click", function(){ save("blogflame-theme-ember.json", JSON.stringify(THEME_JSON,null,2), "application/json"); });
+document.getElementById("dl-css").addEventListener("click", function(){ save("blogflame-theme-ember.css", THEME_CSS, "text/css"); });
+</script>
+</body>
+</html>
