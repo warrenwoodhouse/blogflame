@@ -1,12 +1,22 @@
 # BlogFlame - Warren Woodhouse
-![BlogFlame logo](assets/logo.png)
+![BlogFlame logo](https://warrenwoodhouse.github.io/blogflame/assets/logo.png)
+
+[CLICK HERE](https://warrenwoodhouse.github.io/blogflame/latest.zip) to download the latest version of BlogFlame!
+
+Your Blog. Your Flame. 🔥
 
 [CLICK HERE](https://warrenwoodhouse.github.io/blogflame/) to visit BlogFlame live.
 
 # Welcome
-Hello, welcome to BlogFlame. Here, you'll find a blogging platform built exclusively for GitHub Pages. Static files only. No server. No database. **No ads by default.** Your blog lives in your own repository, under your own GitHub account, with your own history. Bloggers should feel at home here.
+Hello and welcome to BlogFlame!
 
-BlogFlame began as the Cirralis blog system: an automatic homepage, an archive, RSS in its own folder, a pages list feeding every page, comments, a guestbook. Then we realised we had built our own mock blogging platform, similar in spirit to Tumblr and Blogger. So we exported it, generalised it, turned it into an actual blogging platform exclusively for GitHub Pages. A lot of GitHub users have wanted something like this for a while. This is a step in the right direction.
+Here, you'll find a blogging platform built exclusively for GitHub Pages. Static files only. No server. No database. **No ads by default.** Your blog lives in your own repository, under your own GitHub account, with your own history. Bloggers should feel at home here.
+
+BlogFlame began as a project on Piczo and Webs, expanding into other projects over the years since its inception in 2010.
+
+You’ll find an automatic homepage, an archive, RSS in its own folder, a pages list feeding every page, comments, a guestbook and more. Similar in spirit to Tumblr, WordPress, TypePad and Blogger.
+
+It is now an exclusive blogging platform for GitHub Pages. A lot of GitHub users have wanted something like this for a while. This is a step in the right direction.
 
 Repository: https://github.com/warrenwoodhouse/blogflame
 Live home: https://warrenwoodhouse.github.io/blogflame/
@@ -432,6 +442,6 @@ signpost pointing elsewhere.
 - 14th June 2010 at 3:43 pm: Started concept build for custom blogging platform.
 
 # Copyright
-“Your blog. Your flame.”
+Your Blog. Your Flame. 🔥
 
 Blogging Platform and code &copy;2010-present [Warren Woodhouse](https://warrenwoodhouse.blogspot.com/).
