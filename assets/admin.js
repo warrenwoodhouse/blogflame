@@ -52,6 +52,27 @@
     pluginHost.appendChild(label);
   });
 
+  var widgetHost = $("set-widgets");
+  if (widgetHost) {
+    var chosenWidgets = config.widgets || {};
+    (window.BLOGFLAME_WIDGETS || []).forEach(function (w) {
+      var area = (chosenWidgets.sidebar || []).indexOf(w.id) !== -1 ? "sidebar" : ((chosenWidgets.footer || []).indexOf(w.id) !== -1 ? "footer" : "off");
+      var label = document.createElement("label");
+      label.className = "field";
+      label.innerHTML = "<span>" + esc(w.name) + '</span><select data-widget-setting="' + esc(w.id) + '">' +
+        ["sidebar", "footer", "off"].map(function (a) { return '<option value="' + a + '"' + (a === area ? " selected" : "") + ">" + a + "</option>"; }).join("") + "</select>";
+      widgetHost.appendChild(label);
+    });
+  }
+  function readWidgets() {
+    var out = { sidebar: [], footer: [] };
+    document.querySelectorAll("[data-widget-setting]").forEach(function (sel) {
+      var area = sel.value;
+      if (area === "sidebar" || area === "footer") out[area].push(sel.getAttribute("data-widget-setting"));
+    });
+    return out;
+  }
+
   function readSettings() {
     var plugins = {};
     document.querySelectorAll("[data-plugin-setting]").forEach(function (box) {
@@ -81,7 +102,7 @@
         oauthProxyUrl: $("gh-proxy").value.trim()
       },
       plugins: plugins,
-      widgets: config.widgets || { sidebar: [], footer: [] },
+      widgets: readWidgets(),
       ads: {
         enabled: $("set-ads-enabled").checked,
         html: $("set-ads-html").value.trim(),

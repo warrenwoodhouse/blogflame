@@ -27,7 +27,7 @@
     if (custom) Object.keys(custom).forEach(function (k) { root.setProperty(k, custom[k]); });
   }
   /* Theme is chosen by the admin in config. Visitors cannot change it.
-     Preview lives on the Themes page only, for that page visit only. */
+     Preview lives in the admin page only, for that page visit only. */
   applyTheme(config.theme || "ember", config.customCss || {});
 
   /* Header: sticky bar, brand, pages navigation */
@@ -208,20 +208,11 @@
     });
   }
 
-  function renderPluginList() {
-    var host = document.querySelector("[data-blogflame-plugin-list]");
-    if (!host) return;
-    host.innerHTML = (window.BLOGFLAME_PLUGINS || []).map(function (p) {
-      var on = pluginEnabled(p.id);
-      return '<article class="card"><h2>' + esc(p.name) + "</h2><p>" + esc(p.description) + "</p>" +
-        '<p class="meta">Admin setting: ' + (config.plugins && config.plugins[p.id] ? "on" : "off") + "</p>" +
-        '<p class="meta">Status set by the blog admin: ' + (on ? "active" : "inactive") + "</p></article>";
-    }).join("");
-  }
-
   function renderThemeList() {
     var host = document.querySelector("[data-blogflame-theme-list]");
     if (!host) return;
+    /* Admin only: the theme list never renders on a visitor page. */
+    if (!/\/admin\/(index\.html)?$/.test(location.pathname)) return;
     var swatches = {
       ember: "linear-gradient(135deg,#2a1408,#ff8c42)",
       cirralis: "linear-gradient(135deg,#070b1a,#f2c14e)",
@@ -286,15 +277,6 @@
       if (used && w.init) { try { w.init(ctx); } catch (e) {} }
     });
   }
-  function renderWidgetList() {
-    var host = document.querySelector("[data-blogflame-widget-list]");
-    if (!host) return;
-    var chosen = config.widgets || {};
-    host.innerHTML = (window.BLOGFLAME_WIDGETS || []).map(function (w) {
-      var area = (chosen.sidebar || []).indexOf(w.id) !== -1 ? "sidebar" : ((chosen.footer || []).indexOf(w.id) !== -1 ? "footer" : "off");
-      return '<article class="card"><h2>' + esc(w.name) + "</h2><p>" + esc(w.description) + '</p><p class="meta">Area: ' + area + "</p></article>";
-    }).join("");
-  }
 
   buildHeader();
   renderHome();
@@ -305,10 +287,8 @@
   renderFooter();
   renderComments();
   renderGuestbook();
-  renderPluginList();
   renderThemeList();
   renderWidgets();
-  renderWidgetList();
   runPlugins();
 
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {

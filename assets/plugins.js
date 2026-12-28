@@ -1,7 +1,7 @@
 /* BlogFlame plugin registry.
    A plugin is one object: id, name, description, init(context).
    Owners switch plugins in config.js. Visitors may preview a switch
-   on the Plugins page; that preview lives in their own browser only. */
+   in the admin page plus the BlogFlame Desktop Client only. */
 window.BLOGFLAME_PLUGINS = [
   {
     id: "search",

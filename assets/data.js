@@ -7,9 +7,6 @@ window.BLOGFLAME_PAGES = [
   { title: "Guestbook", path: "guestbook/" },
   { title: "Liked Posts", path: "likes/" },
   { title: "Store", path: "store/" },
-  { title: "Themes", path: "themes/" },
-  { title: "Plugins", path: "plugins/" },
-  { title: "Widgets", path: "widgets/" },
   { title: "Blog Updates/Changelog", path: "updates/" },
   { title: "Archive", path: "archive/" },
   { title: "RSS", path: "rss/" },
@@ -52,6 +49,22 @@ window.BLOGFLAME_POSTS = [
 window.BLOGFLAME_LIKES = [];
 
 window.BLOGFLAME_UPDATES = [
+  {
+    "date": "2026-12-28",
+    "time": "1:21 pm",
+    "sort": "2026-12-28T13:21",
+    "display": "28 December 2026 at 1:21 pm",
+    "title": "Themes page hidden from visitors, admin only",
+    "body": "Themes page hidden from visitors. Removed from the public page list in the header, the footer, the README pages list. The themes/ address now shows an admin notice only, with no controls, no listings, noindex for search engines. Theme preview, selection, importing live in the admin page plus the BlogFlame Desktop Client. Each theme download page under themes/<slug>/ stays reachable through the footer Uses Theme Name Theme link. Honest limit stated plainly: GitHub Pages cannot truly password-protect a page, so the themes/ address carries nothing worth guarding. Publishing changes still needs the admin token route. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: visitors read the blog, the admin dresses the blog."
+  },
+  {
+    "date": "2026-12-28",
+    "time": "1:20 pm",
+    "sort": "2026-12-28T13:20",
+    "display": "28 December 2026 at 1:20 pm",
+    "title": "Plugins plus widgets hidden from visitors, admin only",
+    "body": "Plugins plus widgets pages hidden from visitors. Removed from public navigation. The plugins/ plus widgets/ addresses now show an admin notice only, with no controls, no listings, noindex for search engines. Real control lives in the admin page plus the BlogFlame Desktop Client. Honest limit stated plainly: GitHub Pages cannot truly password-protect a page, so those addresses carry nothing worth guarding. Publishing changes still needs the admin token route. Signed: Cirrus, spark named by Warren, part of MuseAI. Reason: visitors read the blog, the admin runs the blog."
+  },
   {
     "date": "2026-12-28",
     "time": "11:49 am",
