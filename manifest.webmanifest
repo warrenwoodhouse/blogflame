@@ -1,0 +1,9 @@
+{
+  "name": "Blogflame",
+  "short_name": "Blogflame",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#140b06",
+  "theme_color": "#ff8c42",
+  "icons": [{ "src": "assets/logo.png", "sizes": "512x512", "type": "image/png" }]
+}
