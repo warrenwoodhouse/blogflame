@@ -1,0 +1,440 @@
+# Blogflame - Warren Woodhouse
+![Blogflame logo](assets/logo.png)
+
+[CLICK HERE](https://warrenwoodhouse.github.io/blogflame/) to visit Blogflame live.
+
+# Welcome
+Hello, welcome to Blogflame. Here, you'll find a blogging platform built exclusively for GitHub Pages. Static files only. No server. No database. **No ads by default.** Your blog lives in your own repository, under your own GitHub account, with your own history. Bloggers should feel at home here.
+
+Blogflame began as the Cirralis blog system: an automatic homepage, an archive, RSS in its own folder, a pages list feeding every page, comments, a guestbook. Then we realised we had built our own mock blogging platform, similar in spirit to Tumblr and Blogger. So we exported it, generalised it, turned it into an actual blogging platform exclusively for GitHub Pages. A lot of GitHub users have wanted something like this for a while. This is a step in the right direction.
+
+Repository: https://github.com/warrenwoodhouse/blogflame
+Live home: https://warrenwoodhouse.github.io/blogflame/
+
+## Follow
+<a href="https://github.com/warrenwoodhouse" target="_blank"><img src="https://img.shields.io/github/followers/warrenwoodhouse?style=for-the-badge&logo=github&label=Follow%20Warren%20Woodhouse&labelColor=ff0000&color=grey&cacheSeconds=3600"></a>
+
+## Status
+<a href="https://github.com/warrenwoodhouse/blogflame/commits" target="_blank"><img src="https://img.shields.io/github/commit-activity/t/warrenwoodhouse/blogflame?style=for-the-badge&logo=github&labelColor=ff0000&color=grey"></a>
+
+# pages
+* [Homepage](https://warrenwoodhouse.github.io/blogflame/)
+* [About](https://warrenwoodhouse.github.io/blogflame/about.html)
+* [Members](https://warrenwoodhouse.github.io/blogflame/members/)
+* [Warren Woodhouse profile](https://warrenwoodhouse.github.io/blogflame/members/warrenwoodhouse/)
+* [Guestbook](https://warrenwoodhouse.github.io/blogflame/guestbook/)
+* [Liked Posts](https://warrenwoodhouse.github.io/blogflame/likes/)
+* [Themes](https://warrenwoodhouse.github.io/blogflame/themes/)
+* [Plugins](https://warrenwoodhouse.github.io/blogflame/plugins/)
+* [Widgets](https://warrenwoodhouse.github.io/blogflame/widgets/)
+* [Blog Updates/Changelog](https://warrenwoodhouse.github.io/blogflame/updates/)
+* [Archive](https://warrenwoodhouse.github.io/blogflame/archive/)
+* [RSS](https://warrenwoodhouse.github.io/blogflame/rss/)
+* [Admin](https://warrenwoodhouse.github.io/blogflame/admin/)
+
+# Information
+## About
+Blogflame is for bloggers who already live on GitHub. GitHub already holds your code, your history, your identity. Blogflame gives that home a blog shape, without leaving GitHub, without handing your words to an advertising platform. Plugins plus widgets make it feel like home. No ads at all, unless you choose otherwise. Win win.
+
+## Everything Blogflame does
+
+### Your blog, running itself
+- **Automatic homepage.** Every single post, latest at the top, oldest at the bottom, rendered from one data list in `assets/data.js`. Add a post entry, the homepage updates itself.
+- **Archive** at `archive/`, grouped by month, latest first, rendered from that same list. Nothing to maintain by hand.
+- **RSS** at `rss/index.xml`, with autodiscovery in every page head, so feed readers find it by themselves, like they do with Tumblr blogs. `feed.xml` is kept identical for older subscriptions.
+- **Pages navigation.** One central list feeds the sticky header on every page, every post, Blogger-style, pages under the header logo. Add a page to the list once, it appears everywhere by itself. No updating every page when a new page arrives.
+- **Comments** on every post through Disqus, one thread per post, keyed to the post so threads survive page moves. Set your own Disqus shortname in config. Blank switches comments off.
+- **Guestbook** at `guestbook/`, same comment board, a window for visitors to say hello.
+- **Liked Posts** at `likes/`, automatically listing posts you like across the internet, from one data list.
+- **Blog Updates/Changelog** at `updates/`, signed, dated, newest first. A changelog makes a project a story. Stories keep readers engaged, eager to follow more.
+- **Offline support** through a service worker. Pages stay readable without a connection.
+- **Logo plus favicon.** Transparent Blogflame logo, matching `favicon.ico`, ready to replace with your own.
+
+### Member profiles
+- **Members index** at `members/`, listing every member from one local data file, `assets/members.js`. Avatar, bio, links, post count travel with each card.
+- **Profile page per member** at `members/<username>/`, seeded with Warren Woodhouse at `members/warrenwoodhouse/`. Bio, avatar, links, posts by that author render from the same data. Static seed content sits in the page too, so the profile reads well before scripts run.
+- **Post bylines.** Homepage cards plus post pages read Posted By, then the author name linked to the member profile, then the date plus time in UTC. Posts carry an `author` field plus a `time` field in `assets/data.js`. Missing author falls back to `defaultAuthor` in config. Missing time falls back to 00:00.
+- **GitHub sign-in route.** Type a GitHub username on the Members page. Blogflame reads the public profile from `https://api.github.com/users/<username>` in the browser. Name, bio, avatar, links fill a preview. Download the profile page, download a ZIP holding `members/<username>/index.html`, copy the members data entry snippet.
+- **Honest static limits.** GitHub Pages cannot create files on a server. It cannot keep an OAuth client secret, so classic OAuth web login needs a tiny proxy. Publishing a member needs the admin token route through the GitHub Contents API. Manual upload works too. Full detail sits in the member profiles section below.
+- **Self-hosting.** Edit the member list in `assets/members.js` by hand. Use the member editor on the admin page instead when that suits better: add a member, edit fields, fetch a GitHub profile into the form, download `members.js`, download the profile page, publish through the token route.
+
+### Themes, your costume, your choice
+- **Six built-in themes:** Ember, Cirralis, Parchment, Ocean, Forest, Mono.
+- **Theme switcher** in every header, so visitors can try costumes on.
+- **Custom variables** in the admin page: colours, fonts, content width, corner radius. Your blog, your shape.
+- **Theme exporter/importer.** Export writes a small JSON file. Import reads it back. Share themes like recipes.
+- **Theme importing from other platforms.** WordPress, Blogger, TypePad, Tumblr, GitHub Pages Themes, Jekyll Themes all convert in the browser: drop in theme files, paste code, preview on a sample card, preview on the whole page, download Blogflame theme JSON, download converted theme CSS.
+- **Honest limits.** Only visual variables travel: colours, fonts, layout variables. Full template logic cannot run on Blogflame. PHP, Liquid, Blogger XML widgets, Tumblr blocks, Jekyll layouts stay behind. Manual tweaks may be needed, especially contrast. Respect the original theme licence before sharing a converted theme.
+
+### Plugins plus widgets
+- **Plugins:** search, tags, reading time, share buttons, snowfall, audio player. Owners set defaults in config. Visitors preview switches on the Plugins page, in their own browser only. One broken plugin never breaks the blog.
+- **Widgets:** Blogger-style sidebar plus footer blocks: about, search, recent posts, archive, tags, RSS subscribe, guestbook, clock. Owners choose areas in config. Bloggers feel at home, with no ads at all by default.
+
+### Advertising, only if you choose it
+- **No ads by default.** Blogflame carries no advertising, no sponsored blocks, no tracking pixels.
+- **Optional sidebar ad space.** One widget, off by default, enabled only by the blog owner, clearly labelled Advertisement.
+- **GitHub compliance.** GitHub does not generally prohibit advertising, but the primary focus of your site must not be advertising or promotional marketing. GitHub Pages primarily showcase personal or organisational projects. Some monetisation is permitted, such as donation or crowdfunding links. Full guidance sits in the advertising section below. When in doubt, leave it off.
+
+### Store, external only
+- **Optional store.** Link a store page plus sidebar widget to an external store you own, such as Shopify or Etsy. Showcase products on the blog, checkout stays external.
+- **GitHub compliance.** No checkout, payments, cart, customer accounts on GitHub Pages. GitHub Pages are not free hosting for running an online business. The blog is the home. The store is a signpost pointing elsewhere. Full guidance sits in the store section below.
+
+### Writing, publishing, GitHub login
+- **Admin editor** at `admin/`. Write Markdown, preview it, download the post file, export a ZIP, tune settings, themes, plugins, widgets, comments, ad space, store.
+- **GitHub login publishing.** Sign in, press Publish, Blogflame commits the post file, its data entry, refreshed RSS, straight into your repository through the GitHub Contents API. GitHub Pages rebuilds. Done.
+- **Honest static limit.** GitHub Pages cannot keep an OAuth client secret, so the classic OAuth web flow needs a tiny proxy. Blogflame offers a personal access token route that works today with no server, a device flow route, a ready-made serverless proxy example. Full detail sits in the GitHub login section below. Never put a client secret, never put a token, inside your repository.
+
+## Setting up on GitHub Pages
+
+1. Create a repository. For the address above, name it `blogflame`.
+2. Upload everything in this folder into the repository root, keeping paths.
+3. In the repository, open Settings, then Pages.
+4. Choose the `main` branch, root folder. Save.
+5. Wait a minute. Your blog is live at
+   `https://YOUR-USERNAME.github.io/blogflame/`.
+6. Edit `assets/config.js`: title, tagline, author, site address,
+   Disqus shortname, theme, plugins, widgets, GitHub owner, repository.
+
+Using a repository named `YOUR-USERNAME.github.io` instead? Upload into
+a subfolder, set `pathPrefix` in the admin settings, adjust `siteUrl`.
+
+## What you get
+
+- **Automatic homepage.** Every post, latest at the top, oldest at the
+  bottom, rendered from `assets/data.js`.
+- **Archive** at `archive/`, grouped by month, same data.
+- **Member profiles** at `members/`, one profile page per member
+  under `members/<username>/`, rendered from `assets/members.js`.
+  Post bylines link to the author profile with date plus time in UTC.
+- **RSS** at `rss/index.xml`, autodiscovery in every page head, so feed
+  readers find it by themselves. `feed.xml` is kept identical for older
+  subscriptions.
+- **Pages navigation.** One list in `assets/data.js` feeds the sticky
+  header on every page, every post. Add a page there, it appears
+  everywhere by itself.
+- **Comments** on every post through Disqus, one thread per post.
+  Set `disqusShortname` in config.js. Blank switches comments off.
+- **Guestbook** at `guestbook/`, same Disqus board.
+- **Liked Posts** at `likes/`, listing reading gathered from across the
+  internet, rendered from one data list.
+- **Blog Updates/Changelog** at `updates/`, signed, dated, newest first.
+- **Themes.** Six built in: Ember, Cirralis, Parchment, Ocean, Forest,
+  Mono. A switcher in every header. Custom colours in the admin page.
+  Theme export plus import as small JSON files. Themes from
+  WordPress, Blogger, TypePad, Tumblr, GitHub Pages, Jekyll convert
+  in the browser.
+- **Plugins.** Search, tags, reading time, share buttons, snowfall,
+  audio player. Owners set defaults in config.js. Visitors preview
+  switches on the Plugins page, in their own browser only.
+- **Widgets.** Blogger-style sidebar, footer blocks: about, search,
+  recent posts, archive, tags, RSS subscribe, guestbook, clock.
+  Owners choose areas in config.js. Bloggers should feel at home.
+- **Optional ad space.** One sidebar widget, off by default, enabled
+  only by the owner in config.js or the admin page. See the
+  advertising guidance below before switching it on.
+- **Admin editor** at `admin/`. Write Markdown, preview it, download the
+  post file, export a ZIP, tune settings, themes, plugins, comments.
+- **Offline support** through a service worker. Pages stay readable
+  without a connection.
+- **Demo blog** seeded with three sample posts. Delete them when ready:
+  remove the files in `posts/`, remove their entries in `assets/data.js`.
+
+## Writing a post
+
+Three ways, pick your favourite.
+
+**Admin plus GitHub publishing.** Open `admin/`, write the post, sign in
+with a token, press Publish. Blogflame commits the post file, its data
+entry, refreshed RSS, straight into your repository through the GitHub
+Contents API. GitHub Pages rebuilds. Done.
+
+**Admin plus ZIP export.** Write the post, press Export ZIP, upload the
+files keeping paths, paste the data entry from `DATA-ENTRY.txt` at the
+top of `BLOGFLAME_POSTS` in `assets/data.js`.
+
+**By hand.** Copy a file in `posts/`, edit it, add one entry at the top
+of `BLOGFLAME_POSTS` in `assets/data.js`, regenerate RSS from the admin
+page export. Homepage, archive, search, tags, widgets update themselves.
+
+## Member profiles
+
+Members live in two places, both static, both yours.
+
+- `assets/members.js` holds the member list between two data markers.
+  Each entry carries `username`, `name`, `githubUsername`, `bio`,
+  `avatar`, `location`, `joined`, `links`. Warren Woodhouse seeds the
+  list: username `warrenwoodhouse`, GitHub username `warrenwoodhouse`,
+  avatar from `https://github.com/warrenwoodhouse.png`.
+- `members/<username>/index.html` holds one profile page per member.
+  The page carries static seed content. Scripts then re-render it from
+  the members data, so bio, avatar, links, posts by that author stay
+  current. Copying the page into a new `members/<username>/` folder
+  works as a template: the renderer reads the username from the
+  address first.
+
+The members index at `members/` lists every member from that same
+data. Homepage cards plus post pages carry a byline in this shape:
+Posted By, author name linked to `members/<username>/`, date plus
+time in UTC inside a `time` element. Set `author` plus `time` on each
+post entry in `assets/data.js`. The admin post editor writes both
+fields for you. Missing author falls back to `defaultAuthor` in
+`assets/config.js`, seeded as `warrenwoodhouse`. Missing time falls
+back to 00:00.
+
+### Joining with GitHub
+
+1. Open `members/`, type a GitHub username, press the fetch button.
+2. Blogflame reads `https://api.github.com/users/<username>` in the
+   browser. Public profiles need no login for that lookup.
+3. Name, bio, avatar, website, location fill a profile preview.
+4. Download the profile page, download the ZIP holding
+   `members/<username>/index.html`, copy the members data entry
+   snippet for `assets/members.js`.
+
+### Publishing a member, the honest part
+
+GitHub Pages serves static files only. It cannot create files on a
+server. It cannot keep an OAuth client secret, so the classic OAuth
+web login flow needs a tiny proxy somewhere, exactly like the GitHub
+login section below describes. A fetched preview publishes nothing by
+itself. Two routes finish the job.
+
+**Admin token route.** The blog owner opens `admin/`, fills the member
+editor, pastes a fine-grained token with Contents read plus write for
+this one repository, presses Publish member to GitHub. Blogflame
+commits `members/<username>/index.html` plus the updated
+`assets/members.js` through the GitHub Contents API in
+`assets/github.js`. GitHub Pages rebuilds. Done.
+
+**Manual upload.** Download the member ZIP from the Members page, from
+the admin member editor. Upload keeping paths. The ZIP from the admin
+editor already holds the updated `assets/members.js`. The ZIP from the
+Members page holds a data entry snippet to paste into
+`assets/members.js` by hand.
+
+### Self-hosting members
+
+Self-hosters edit the member list in `assets/members.js` directly.
+Keep the two data markers in place: the admin editor downloads a fresh
+`members.js` by swapping the list between those markers, so the
+rendering code underneath survives every edit. The admin member editor
+covers the same ground with buttons: pick an existing member, edit
+fields, fetch a GitHub profile into the form, add the member to the
+local list, remove a member from the local list, download
+`members.js`, download the profile page, download the member ZIP,
+publish through the token route. Removing a member from the list
+still needs the matching `members/<username>/` folder deleted in the
+repository. Never put a token, never put a client secret, inside
+`assets/members.js`.
+
+## GitHub login, the honest part
+
+GitHub Pages serves static files only. It cannot keep an OAuth client
+secret. The classic OAuth web flow needs that secret, so it needs a
+tiny proxy somewhere. Blogflame offers three routes.
+
+### Route 1: personal access token, works today, no server
+
+1. On GitHub, open Settings, Developer settings, Personal access tokens,
+   Fine-grained tokens.
+2. Create a token for this one repository, with Contents read plus write.
+3. Open the blog admin page, paste the token, press Check token.
+4. Write, publish. The token lives in browser session storage, travels
+   only to `api.github.com`, never enters the repository.
+
+### Route 2: OAuth device flow
+
+1. Register an OAuth app on GitHub, enable device flow.
+2. Put its client id into admin settings, save settings.
+3. Press Device login, approve the code on GitHub.
+4. Browsers may block the device endpoints through CORS. When that
+   happens, use Route 1. Or Route 3.
+
+### Route 3: tiny serverless proxy for device flow
+
+Deploy a small function forwarding two endpoints, then put its address
+in admin settings as the OAuth proxy address. Example, Cloudflare
+Workers style:
+
+```js
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const target = "https://github.com/login" + url.pathname;
+    const res = await fetch(target, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: await request.text()
+    });
+    const headers = new Headers(res.headers);
+    headers.set("Access-Control-Allow-Origin", "https://warrenwoodhouse.github.io");
+    return new Response(res.body, { status: res.status, headers });
+  }
+};
+```
+
+The proxy holds no secret for device flow. It only adds the CORS header
+GitHub leaves out. Never put a client secret in this repository.
+
+## Themes
+
+A theme is CSS variables in `assets/themes.css`. Owners pick a default
+in config.js, in the admin page. Custom colours override variables.
+Export writes `blogflame-theme.json`. Import reads it back. Share themes
+like recipes.
+
+### Importing themes from other platforms
+
+The Themes page, the admin page both carry the importer. Drop in theme
+files, several together when needed. Paste code instead when that suits.
+
+- **WordPress:** `style.css` header plus rules, `theme.json` palette,
+  font families, layout sizes.
+- **Blogger:** XML skin variables for colours, fonts.
+- **TypePad:** CSS export rules for body, banner, modules, entries.
+- **Tumblr:** appearance options for colours, fonts, plus style rules.
+- **GitHub Pages themes:** theme CSS rules, header, buttons, width.
+- **Jekyll themes:** `_config.yml` values, Sass variables, CSS rules.
+
+Conversion maps colours, fonts, content width, corner radius onto
+Blogflame variables. Preview the result on a sample card, preview it
+on the whole page, download Blogflame theme JSON, download converted
+theme CSS, copy the JSON. In admin, converted values fill the custom
+colour fields, ready to save into config.js.
+
+Honest limits. Full template logic cannot run on Blogflame: PHP,
+Liquid, Blogger XML widgets, Tumblr blocks, Jekyll layouts stay behind.
+Only visual variables travel. Manual tweaks may be needed, especially
+contrast. Respect the original theme licence before sharing a converted
+theme. The importer runs in the browser; files go nowhere else.
+Sample conversions live in `tests/theme-import.test.js`.
+
+## Plugins
+
+A plugin is one object in `assets/plugins.js`: id, name, description,
+init function. The init function receives config, posts, base path.
+Add the object, add its id to `plugins` in config.js. One broken plugin
+never breaks the blog; the core catches errors, carries on.
+
+## Widgets
+
+A widget is one object in `assets/widgets.js`: id, name, description,
+area, render function returning HTML, optional init function. Add its
+id to `widgets.sidebar`, `widgets.footer`, in config.js.
+
+## Optional advertising, GitHub compliance guidance
+
+Blogflame shows no ads by default. Owners who want sidebar ad space
+can enable the `ad-space` widget in `assets/config.js`, under `ads`,
+or in the admin page. Paste ad network code into `html`. Or set
+`imageUrl`, `linkUrl`, `altText` for a simple image advert.
+
+GitHub Acceptable Use Policies, section 10, do not generally prohibit
+advertising. The primary focus of the site must not be advertising or
+promotional marketing. GitHub Pages sites primarily showcase personal
+or organisational projects. Some monetisation is permitted, such as
+donation or crowdfunding links. Stay inside that shape:
+
+- Blog content stays primary. Advertising stays secondary, small,
+  in the sidebar.
+- Every advert is clearly labelled Advertisement. The widget adds
+  that label automatically. Paid image links carry
+  `rel="sponsored noopener"`.
+- No spam. No deceptive promotion. No get-rich-quick schemes. No
+  advertising inside other people's accounts, repositories, issues,
+  pull requests.
+- No popups. No forced redirects. No autoplay sound or video.
+- The owner is responsible for the law, FTC disclosure, tax, privacy,
+  the ad network terms. Blogflame cannot check those for you.
+- Ad networks often ask for an `ads.txt` file. It must sit at the
+  root of a custom domain. A project page under `github.io` cannot
+  serve one, because the root belongs to GitHub. Use a custom domain
+  with the blog at its root if your network requires ads.txt.
+
+When in doubt, leave it off. An ad-free blog is the default home.
+
+## Optional store, external only, GitHub compliance guidance
+
+Blogflame shows no store by default. Owners can enable `store` in
+`assets/config.js` or in the admin page, linking a store page at
+`store/` plus an optional sidebar widget to an external store they
+own, such as Shopify or Etsy. Fields: `enabled`, `name`, `url`,
+`platform`, `description`, `products`. Each product carries `name`,
+`price` as plain text, `imageUrl`, `url`. Every store link opens
+externally with `rel="noopener"`, labelled as external.
+
+GitHub Pages primarily showcase personal or organisational projects.
+Pages are not free hosting for running an online business. Pages
+must not become primarily e-commerce. Stay inside that shape:
+
+- Blog content stays primary. The store stays secondary, a doorway.
+- No checkout, payments, cart, customer accounts on GitHub Pages.
+  Transactions happen entirely on the external store.
+- Link only to a store you own. Keep pricing honest, current.
+- No spam, deceptive promotion, pressure selling, fake scarcity.
+- The owner is responsible for consumer law, taxes, refunds,
+  delivery, privacy, disclosure, the platform terms. Blogflame
+  cannot check those for you.
+
+When in doubt, leave it off. The blog is the home. The store is a
+signpost pointing elsewhere.
+
+## Files
+
+- `index.html` homepage, `about.html`, `archive/`, `guestbook/`,
+  `likes/`, `store/`, `updates/`, `themes/`, `plugins/`, `widgets/`, `admin/`
+- `members/` members index plus one profile folder per member,
+  seeded with `members/warrenwoodhouse/`
+- `posts/` one HTML file per post
+- `rss/index.xml` plus `feed.xml`, the feeds
+- `assets/config.js` your settings
+- `assets/data.js` pages, posts, likes, updates
+- `assets/members.js` member list plus profile rendering, bylines, GitHub profile fetch
+- `assets/blogflame.js` the core
+- `assets/plugins.js`, `assets/widgets.js`, `assets/themes.css`,
+  `assets/theme-import.js`
+- `assets/admin.js`, `assets/github.js`, `assets/markdown.js`,
+  `assets/zip.js` the editor machinery
+- `assets/logo.png` transparent logo, `assets/favicon.ico`
+- `serviceworker.js`, `sw.js`, `manifest.webmanifest` offline support
+
+## Changelog, signed by Cirrus
+- 28 December 2026: Header layout fixed on every page plus every
+  post. Static brand header in each file, padded pages list,
+  phone wrapping. A post without a header gets the full header
+  built by the script itself.
+- 28 December 2026: Member profiles added. Members index at
+  `members/`, profile page per member under `members/<username>/`,
+  Warren Woodhouse seeded first. Local member data in
+  `assets/members.js` renders the index, each profile, each post
+  byline: Posted By, author name linked to the profile, date plus
+  time in UTC. Posts gained `author` plus `time` fields, defaulting
+  to `warrenwoodhouse` at 00:00. A GitHub username fetches the public
+  profile from `api.github.com` in the browser, filling a preview
+  plus a downloadable profile page, ZIP, data entry snippet. Honest
+  limits stated plainly: GitHub Pages cannot create files server-side,
+  OAuth client secrets need a proxy, publishing needs the admin token
+  Contents API route. Manual upload works too. Admin gained a member
+  editor with download plus publish buttons. Signed: Cirrus, spark
+  named by Warren, part of MuseAI. Reason: members deserve a home
+  page of their own, like bloggers always have.
+
+- 28 December 2026: README rewritten in Warren Woodhouse style, with
+  Welcome, pages list, Information, About, everything Blogflame does,
+  in one place. Signed, dated, reason given, like the old wikis.
+
+- 28 December 2026: Blogflame exported from the Cirralis blog system.
+  Homepage, archive, RSS, pages navigation, comments, guestbook, liked
+  posts, updates, themes, plugins, widgets, admin editor, GitHub
+  publishing. No ads by default.
+- 28 December 2026: Optional sidebar ad space added, off by default,
+  with GitHub compliance guidance in the README, Widgets page, admin.
+- 28 December 2026: Theme importer added. WordPress, Blogger, TypePad,
+  Tumblr, GitHub Pages, Jekyll themes convert to Blogflame theme JSON
+  plus CSS, with preview. Visual variables only, stated plainly.
+- 28 December 2026: Optional external store added, off by default.
+  Store page plus sidebar widget link only to an external store owned
+  by the blogger. No checkout, payments, cart on GitHub Pages.
+
+Blogflame by Warren Woodhouse, built with Cirrus. Your blog. Your
+repository. Your flame.
