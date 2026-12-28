@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirralis Theme - BlogFlame</title>
+<meta name="description" content="Download the Cirralis theme for BlogFlame.">
+<link rel="alternate" type="application/rss+xml" title="BlogFlame - RSS" href="../../rss/index.xml">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/themes.css">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="header-inner"><a class="brand" href="../../index.html"><img src="../../assets/logo.png" alt="BlogFlame"></a><nav class="pages" aria-label="Pages"><a href="../../index.html">Home</a><a href="../">Themes</a><a href="../../archive/">Archive</a><a href="../../rss/">RSS</a></nav></div></header>
+<main>
+<p class="kicker">Theme download</p>
+<h1>Cirralis Theme</h1>
+<p class="lede">Night sky over a tiny planet. Deep blue ground, gold accent, teal second voice, Georgia serif reading.</p>
+<p>By BlogFlame. Built in, free to use on your BlogFlame blog. The footer link lands here because this page lives at <code>themes/cirralis/</code> under the blog root, whatever the repository is called.</p>
+<section class="card"><h2>Preview swatches</h2><p><span class="swatch" title="--bg: #070b1a" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#070b1a;border:1px solid var(--line)"></span><span class="swatch" title="--bg2: #23345f" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#23345f;border:1px solid var(--line)"></span><span class="swatch" title="--panel: #10172e" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#10172e;border:1px solid var(--line)"></span><span class="swatch" title="--text: #f4f0e6" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#f4f0e6;border:1px solid var(--line)"></span><span class="swatch" title="--muted: #c9c3b4" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#c9c3b4;border:1px solid var(--line)"></span><span class="swatch" title="--accent: #f2c14e" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#f2c14e;border:1px solid var(--line)"></span><span class="swatch" title="--accent2: #63d2c6" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#63d2c6;border:1px solid var(--line)"></span><span class="swatch" title="--button: #f2c14e" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#f2c14e;border:1px solid var(--line)"></span><span class="swatch" title="--button-text: #171106" style="display:inline-block;width:44px;height:44px;border-radius:10px;margin:4px;background:#171106;border:1px solid var(--line)"></span></p>
+<p><button type="button" class="button" id="preview">Preview Cirralis on this page</button></p>
+<p class="meta">Preview lasts for this page visit only. The live theme stays an admin setting.</p></section>
+<section class="card"><h2>Download</h2>
+<p><button type="button" class="button" id="dl-json">Download theme JSON</button> <button type="button" class="button ghost" id="dl-css">Download theme CSS</button></p>
+<p>JSON imports through the admin theme importer. CSS pastes into <code>assets/themes.css</code>. To make it live, the admin sets <code>theme</code>, <code>themeName</code>, <code>themeSlug</code> in <code>assets/config.js</code>. Picking it in the desktop client.</p></section>
+<section class="card"><h2>Variables</h2><table><tr><td><code>--bg</code></td><td><code>#070b1a</code></td></tr><tr><td><code>--bg2</code></td><td><code>#23345f</code></td></tr><tr><td><code>--panel</code></td><td><code>#10172e</code></td></tr><tr><td><code>--text</code></td><td><code>#f4f0e6</code></td></tr><tr><td><code>--muted</code></td><td><code>#c9c3b4</code></td></tr><tr><td><code>--accent</code></td><td><code>#f2c14e</code></td></tr><tr><td><code>--accent2</code></td><td><code>#63d2c6</code></td></tr><tr><td><code>--line</code></td><td><code>rgba(242,193,78,.28)</code></td></tr><tr><td><code>--button</code></td><td><code>#f2c14e</code></td></tr><tr><td><code>--button-text</code></td><td><code>#171106</code></td></tr><tr><td><code>--font</code></td><td><code>Georgia,'Times New Roman',serif</code></td></tr></table></section>
+<p><a href="../">All themes</a></p>
+</main>
+<footer></footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/data.js"></script>
+<script src="../../assets/plugins.js"></script>
+<script src="../../assets/widgets.js"></script>
+<script src="../../assets/members.js"></script>
+<script src="../../assets/blogflame.js"></script>
+<script>
+var THEME_JSON = {
+  "name": "cirralis",
+  "label": "Cirralis",
+  "slug": "cirralis",
+  "author": "BlogFlame",
+  "custom": {
+    "--bg": "#070b1a",
+    "--bg2": "#23345f",
+    "--panel": "#10172e",
+    "--text": "#f4f0e6",
+    "--muted": "#c9c3b4",
+    "--accent": "#f2c14e",
+    "--accent2": "#63d2c6",
+    "--line": "rgba(242,193,78,.28)",
+    "--button": "#f2c14e",
+    "--button-text": "#171106",
+    "--font": "Georgia,'Times New Roman',serif"
+  }
+};
+var THEME_CSS = "/* Cirralis theme for BlogFlame. Paste into assets/themes.css. Set these variables as customCss in config.js. */\n[data-theme=\"cirralis\"]{\n  --bg:#070b1a;\n  --bg2:#23345f;\n  --panel:#10172e;\n  --text:#f4f0e6;\n  --muted:#c9c3b4;\n  --accent:#f2c14e;\n  --accent2:#63d2c6;\n  --line:rgba(242,193,78,.28);\n  --button:#f2c14e;\n  --button-text:#171106;\n  --font:Georgia,'Times New Roman',serif;\n}\n";
+function save(name, text, type) { var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},500); }
+document.getElementById("preview").addEventListener("click", function(){ document.documentElement.setAttribute("data-theme","cirralis"); });
+document.getElementById("dl-json").addEventListener("click", function(){ save("blogflame-theme-cirralis.json", JSON.stringify(THEME_JSON,null,2), "application/json"); });
+document.getElementById("dl-css").addEventListener("click", function(){ save("blogflame-theme-cirralis.css", THEME_CSS, "text/css"); });
+</script>
+</body>
+</html>
