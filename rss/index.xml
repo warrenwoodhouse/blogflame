@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Blogflame</title>
+    <title>BlogFlame</title>
     <link>https://warrenwoodhouse.github.io/blogflame/</link>
     <description>A blogging platform built exclusively for GitHub Pages.</description>
     <item>
-      <title>Welcome to Blogflame</title>
+      <title>Welcome to BlogFlame</title>
       <link>https://warrenwoodhouse.github.io/blogflame/posts/welcome-to-blogflame.html</link>
       <guid>https://warrenwoodhouse.github.io/blogflame/posts/welcome-to-blogflame.html</guid>
       <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
-      <description>A mock blogging platform grew up. Blogflame is a real one now, built exclusively for GitHub Pages.</description>
+      <description>A mock blogging platform grew up. BlogFlame is a real one now, built exclusively for GitHub Pages.</description>
     </item>
     <item>
       <title>Themes without tears</title>
